@@ -30,13 +30,13 @@ Embora os conceitos de CI/CD não sejam difíceis de entender, há algumas prát
 
 Há várias ferramentas para implementar a CI/CD, e a escolha da melhor depende das necessidades específicas do projeto e da equipe de desenvolvimento. Algumas das ferramentas mais populares para CI/CD são:
 
-1. <a href="https://azure.microsoft.com/pt-br/products/devops/pipelines" target="_blank" rel="noreferrer">Azure DevOps Pipeline</a> : Uma solução proprietária da Microsoft;
-2. <a href="https://www.jenkins.io" target="_blank" rel="noreferrer">Jenkins</a> : Uma ferramenta de automação de código aberto que é altamente configurável e personalizável.
-3. <a href="https://about.gitlab.com" target="_blank" rel="noreferrer">GitLab</a> ;
-4. <a href="https://circleci.com" target="_blank" rel="noreferrer">CircleCI</a> ;
-5. <a href="https://www.travis-ci.com" target="_blank" rel="noreferrer">Travis CI</a> ;
-6. <a href="https://www.atlassian.com/br/software/bamboo" target="_blank" rel="noreferrer">Bamboo</a> : Uma solução proprietária da Atlassian;
-7. <a href="https://www.jetbrains.com/teamcity/" target="_blank" rel="noreferrer">TeamCity</a> : Uma solução proprietária da Jetbrains.
+1. <a href="https://azure.microsoft.com/pt-br/products/devops/pipelines" target="_blank" rel="noreferrer">Azure DevOps Pipeline</a>: Uma solução proprietária da Microsoft;
+2. <a href="https://www.jenkins.io" target="_blank" rel="noreferrer">Jenkins</a>: Uma ferramenta de automação de código aberto que é altamente configurável e personalizável.
+3. <a href="https://about.gitlab.com" target="_blank" rel="noreferrer">GitLab</a>;
+4. <a href="https://circleci.com" target="_blank" rel="noreferrer">CircleCI</a>;
+5. <a href="https://www.travis-ci.com" target="_blank" rel="noreferrer">Travis CI</a>;
+6. <a href="https://www.atlassian.com/br/software/bamboo" target="_blank" rel="noreferrer">Bamboo</a>: Uma solução proprietária da Atlassian;
+7. <a href="https://www.jetbrains.com/teamcity/" target="_blank" rel="noreferrer">TeamCity</a>: Uma solução proprietária da Jetbrains.
 
 Como dito anteriormente, a criação de um pipeline de CI/CD eficaz tem a ver tanto com a equipe e a cultura organizacional quanto com os processos e as ferramentas que você usa. Eles dependem da quebra dos silos tradicionais entre desenvolvedores, testadores e operações e incentivam a colaboração entre as equipes.
 

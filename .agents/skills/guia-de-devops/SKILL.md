@@ -36,8 +36,8 @@ O domínio é dono das 9 páginas da disciplina nos três idiomas (pt-BR, `en`, 
 dessas páginas para `en` e `es`, da estrutura interna da categoria DevOps no menu (subcategorias,
 ordem e rótulos), das URLs dessas páginas, dos redirecionamentos das URLs da árvore DevOps antiga
 de `en`/`es` e das fórmulas do Jeito DB1. A moldura (cabeçalho, rodapé, seletor de idioma, busca,
-formato `.html` das URLs, mecanismo de redirecionamento, renderização de fórmulas, publicação,
-posição e rótulo da categoria de topo DevOps) pertence ao portal.
+formato das URLs (`/<caminho>/`), mecanismo de redirecionamento, renderização de fórmulas,
+publicação, posição e rótulo da categoria de topo DevOps) pertence ao portal.
 
 O resumo normativo do que cada página orienta — princípios, métricas, pontuações, fórmulas,
 critérios, práticas, níveis e faixas de experiência que a DB1 defende — está em
@@ -49,19 +49,20 @@ critérios, práticas, níveis e faixas de experiência que a DB1 defende — es
 
 - **R1.** A disciplina tem 9 páginas, cada uma publicada em pt-BR, `en` e `es` no mesmo caminho
   relativo, com a mesma estrutura de pastas, o mesmo menu e as mesmas URLs nos três idiomas. As
-  URLs são contrato e seguem o padrão `/docs/<caminho>.html` em pt-BR, `/en/docs/<caminho>.html`
-  e `/es/docs/<caminho>.html` (inventário em "Entidades e dados").
+  URLs são contrato e seguem o padrão `/docs/<caminho>/` em pt-BR, `/en/docs/<caminho>/`
+  e `/es/docs/<caminho>/` (inventário em "Entidades e dados"). A URL legada `<caminho>.html` de
+  cada idioma continua respondendo por redirecionamento para a canônica.
 - **R2.** O texto de referência é o pt-BR. As versões `en` e `es` são traduções do pt-BR no mesmo
   caminho, com o mesmo nome de arquivo. Uma página da disciplina que aparece em pt-BR em `/en/` ou
   `/es/` está com a tradução ausente ou órfã, o que é defeito a corrigir.
 - **R3.** Os prefixos numéricos `0-` a `6-` das práticas fazem parte da URL publicada e são
-  preservados (`/docs/devops/best-practices/0-devops-work-guidelines.html`). A ordem no menu não
+  preservados (`/docs/devops/best-practices/0-devops-work-guidelines/`). A ordem no menu não
   vem do prefixo: vem da posição declarada de cada página (R10). Adicionar, remover ou trocar um
   prefixo muda a URL e exige redirecionamento (R5).
 - **R4.** Os nomes publicados mantêm a grafia original, inclusive `career/devops_seniorities`
   (com sublinhado). A hospedagem diferencia maiúsculas de minúsculas e não normaliza o nome.
-- **R5.** Toda URL `.html` da disciplina que mude de caminho ou deixe de existir recebe
-  redirecionamento para a URL nova, no mesmo idioma.
+- **R5.** Toda URL da disciplina que mude de caminho ou deixe de existir recebe
+  redirecionamento da URL legada `.html` para a URL nova `/<caminho>/`, no mesmo idioma.
 
 ### Árvore DevOps antiga de `en` e `es`
 
@@ -208,26 +209,26 @@ títulos conforme R16 a R18.
 
 | URL | Título pt-BR | Posição (R10) |
 |---|---|---|
-| `/docs/devops/devops-db1-way.html` | Jeito DB1: O Guia DevOps para Entrega de Valor Contínuo | 1 |
-| `/docs/devops/best-practices/0-devops-work-guidelines.html` | Diretrizes de Trabalho do DevOps | 2.1 |
-| `/docs/devops/best-practices/1-cicd.html` | Melhores Práticas de CI/CD | 2.2 |
-| `/docs/devops/best-practices/2-infrastructure.html` | Melhores Práticas de Infraestrutura | 2.3 |
-| `/docs/devops/best-practices/3-security.html` | Melhores Práticas de Segurança | 2.4 |
-| `/docs/devops/best-practices/4-observability.html` | Melhores Práticas de Observabilidade e Monitoramento | 2.5 |
-| `/docs/devops/best-practices/5-finops.html` | Melhores Práticas de FinOps | 2.6 |
-| `/docs/devops/best-practices/6-culture.html` | Melhores Práticas de Cultura DevOps | 2.7 |
-| `/docs/devops/career/devops_seniorities.html` | Senioridades para DevOps | 3.1 |
+| `/docs/devops/devops-db1-way/` | Jeito DB1: O Guia DevOps para Entrega de Valor Contínuo | 1 |
+| `/docs/devops/best-practices/0-devops-work-guidelines/` | Diretrizes de Trabalho do DevOps | 2.1 |
+| `/docs/devops/best-practices/1-cicd/` | Melhores Práticas de CI/CD | 2.2 |
+| `/docs/devops/best-practices/2-infrastructure/` | Melhores Práticas de Infraestrutura | 2.3 |
+| `/docs/devops/best-practices/3-security/` | Melhores Práticas de Segurança | 2.4 |
+| `/docs/devops/best-practices/4-observability/` | Melhores Práticas de Observabilidade e Monitoramento | 2.5 |
+| `/docs/devops/best-practices/5-finops/` | Melhores Práticas de FinOps | 2.6 |
+| `/docs/devops/best-practices/6-culture/` | Melhores Práticas de Cultura DevOps | 2.7 |
+| `/docs/devops/career/devops_seniorities/` | Senioridades para DevOps | 3.1 |
 
 Redirecionamentos da árvore antiga (`<idioma>` = `en` ou `es`; cada linha vale para os dois
 idiomas, e o destino é a página do mesmo idioma):
 
 | URL antiga | Destino |
 |---|---|
-| `/<idioma>/docs/engineering/best-practices/devops/devops-work-guidelines.html` | `/<idioma>/docs/devops/best-practices/0-devops-work-guidelines.html` |
-| `/<idioma>/docs/engineering/best-practices/devops/documentation/infrastructure.html` | `/<idioma>/docs/devops/best-practices/2-infrastructure.html` |
-| `/<idioma>/docs/engineering/best-practices/devops/work%20processes/4-pipeline-execution.html` | `/<idioma>/docs/devops/best-practices/1-cicd.html` |
-| `/<idioma>/docs/engineering/best-practices/devops/work%20processes/5-pipeline-monitoring.html` | `/<idioma>/docs/devops/best-practices/4-observability.html` |
-| `/<idioma>/docs/engineering/best-practices/devops/work%20processes/6-script-creation.html` | `/<idioma>/docs/devops/best-practices/1-cicd.html` |
+| `/<idioma>/docs/engineering/best-practices/devops/devops-work-guidelines.html` | `/<idioma>/docs/devops/best-practices/0-devops-work-guidelines/` |
+| `/<idioma>/docs/engineering/best-practices/devops/documentation/infrastructure.html` | `/<idioma>/docs/devops/best-practices/2-infrastructure/` |
+| `/<idioma>/docs/engineering/best-practices/devops/work%20processes/4-pipeline-execution.html` | `/<idioma>/docs/devops/best-practices/1-cicd/` |
+| `/<idioma>/docs/engineering/best-practices/devops/work%20processes/5-pipeline-monitoring.html` | `/<idioma>/docs/devops/best-practices/4-observability/` |
+| `/<idioma>/docs/engineering/best-practices/devops/work%20processes/6-script-creation.html` | `/<idioma>/docs/devops/best-practices/1-cicd/` |
 
 ## Restrições e validações
 
@@ -240,7 +241,8 @@ idiomas, e o destino é a página do mesmo idioma):
   LaTeX dentro de uma fórmula bem delimitada não derruba o build: a fórmula é publicada com o
   trecho inválido destacado em cor de erro, por isso a conferência de R21 é visual.
 - Antes do corte da migração, a comparação lado a lado com o site publicado confere, nos três
-  idiomas: as 9 URLs `.html`, a estrutura e os rótulos de R10, o estado recolhido das
+  idiomas: as 9 URLs `/<caminho>/` e o redirecionamento das `.html` legadas, a estrutura e os
+  rótulos de R10, o estado recolhido das
   subcategorias (R11), nenhuma página da disciplina em pt-BR dentro de `/en/` ou `/es/`, as duas
   fórmulas renderizadas (R21), as 10 URLs de redirecionamento de R7 — com atenção às 6 que têm
   `%20` no caminho — e a ausência da subcategoria DevOps em Engenharia de `en` e `es` (R9).

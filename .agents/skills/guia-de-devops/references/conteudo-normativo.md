@@ -10,7 +10,7 @@
 Resumo do que cada página orienta, com os valores exatos do texto pt-BR. As versões `en` e `es`
 publicam a mesma orientação, traduzida, com os mesmos números.
 
-## Jeito DB1 (`/docs/devops/devops-db1-way.html`)
+## Jeito DB1 (`/docs/devops/devops-db1-way/`)
 
 Abertura: a transformação digital é o alinhamento de pessoas, processos e ferramentas para
 entregar valor de forma contínua e eficiente; o Jeito DB1 combina práticas de mercado com uma
@@ -91,7 +91,7 @@ Colaboração** (eliminar barreiras entre times). Conclusão: automação inteli
 proativo, segurança integrada e métricas claras; a DB1 entrega **confiança**, **qualidade** e
 **resultados**.
 
-## Diretrizes de Trabalho do DevOps (`/docs/devops/best-practices/0-devops-work-guidelines.html`)
+## Diretrizes de Trabalho do DevOps (`/docs/devops/best-practices/0-devops-work-guidelines/`)
 
 Papel do DevOps: **garantir que os processos de entrega contínua, infraestrutura e monitoramento
 funcionem de forma eficiente**, promovendo automação, segurança, escalabilidade e observabilidade.
@@ -118,7 +118,7 @@ diretrizes. Seis diretrizes, cada uma com critérios de avaliação:
    incidentes críticos; equipe com autonomia total, sem dependência de outros times para
    entregas.
 
-## Melhores Práticas de CI/CD (`/docs/devops/best-practices/1-cicd.html`)
+## Melhores Práticas de CI/CD (`/docs/devops/best-practices/1-cicd/`)
 
 1. **Validação Automática** — todo commit validado por builds e testes básicos antes das etapas
    mais complexas.
@@ -130,7 +130,7 @@ diretrizes. Seis diretrizes, cada uma com critérios de avaliação:
    usuários), **Blue-Green** (alternância entre ambientes de produção paralelos) e **GitOps**
    (repositórios Git como fonte única de verdade das implantações), com rollback rápido.
 
-## Melhores Práticas de Infraestrutura (`/docs/devops/best-practices/2-infrastructure.html`)
+## Melhores Práticas de Infraestrutura (`/docs/devops/best-practices/2-infrastructure/`)
 
 1. **Padrões e Documentação** — padrões documentados de nomenclatura, configuração e
    organização; treinar a equipe para evoluir a infraestrutura com segurança.
@@ -141,7 +141,7 @@ diretrizes. Seis diretrizes, cada uma com critérios de avaliação:
 4. **Plataforma de Autoatendimento** — desenvolvedores provisionam e gerenciam recursos de forma
    autônoma, sem intervenção manual.
 
-## Melhores Práticas de Segurança (`/docs/devops/best-practices/3-security.html`)
+## Melhores Práticas de Segurança (`/docs/devops/best-practices/3-security/`)
 
 1. **Privilégio Mínimo** — princípio do privilégio mínimo (PoLP).
 2. **Rotação de Credenciais** — rotação automatizada de senhas e chaves de acesso.
@@ -149,7 +149,7 @@ diretrizes. Seis diretrizes, cada uma com critérios de avaliação:
    Security Center**.
 4. **Testes de Penetração** — realizados regularmente.
 
-## Melhores Práticas de Observabilidade e Monitoramento (`/docs/devops/best-practices/4-observability.html`)
+## Melhores Práticas de Observabilidade e Monitoramento (`/docs/devops/best-practices/4-observability/`)
 
 1. **Coleta de Métricas** — CPU, memória e espaço em disco, além de logs de aplicação e de
    infraestrutura.
@@ -158,7 +158,7 @@ diretrizes. Seis diretrizes, cada uma com critérios de avaliação:
 4. **Tracing Distribuído** — rastrear requisições em sistemas distribuídos para identificar
    gargalos de performance e entender o fluxo completo de uma requisição.
 
-## Melhores Práticas de FinOps (`/docs/devops/best-practices/5-finops.html`)
+## Melhores Práticas de FinOps (`/docs/devops/best-practices/5-finops/`)
 
 Objetivo declarado: maximizar o ROI da infraestrutura.
 
@@ -174,7 +174,7 @@ Objetivo declarado: maximizar o ROI da infraestrutura.
 4. **Estratégias Multi-Cloud** — comparar preços entre provedores; abordagens serverless sempre
    que possível (**AWS Lambda**, **Azure Functions**).
 
-## Melhores Práticas de Cultura DevOps (`/docs/devops/best-practices/6-culture.html`)
+## Melhores Práticas de Cultura DevOps (`/docs/devops/best-practices/6-culture/`)
 
 1. **Comunicação Clara** — equipe informada sobre mudanças no processo de entrega; feedback
    contínuo entre desenvolvimento e operações; alterações comunicadas com transparência.
@@ -183,7 +183,7 @@ Objetivo declarado: maximizar o ROI da infraestrutura.
 3. **Autonomia Total** — eliminar dependências externas; foco em resultados de negócio, cada
    time com controle sobre suas entregas; senso de propriedade coletiva.
 
-## Senioridades para DevOps (`/docs/devops/career/devops_seniorities.html`)
+## Senioridades para DevOps (`/docs/devops/career/devops_seniorities/`)
 
 Abertura: excelência em DevOps é fundamental para software de alta qualidade, com eficiência,
 segurança e escalabilidade; o DevOps integra desenvolvimento, operações e negócios. Fechamento:

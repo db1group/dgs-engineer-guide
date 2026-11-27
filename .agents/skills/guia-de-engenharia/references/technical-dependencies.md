@@ -50,5 +50,8 @@ Cada item diz o que é a dependência e o que o domínio perde sem ela.
   títulos de nível 2 e 3.
 - Chamada da ação principal da home para `/docs/engineering/db1-way` em cada idioma — sem a
   página nesse caminho, a home e o build quebram.
-- Redirecionamentos de URL do portal (`@docusaurus/plugin-client-redirects`) — sem eles uma
-  página da disciplina que mude de caminho deixa a URL `.html` publicada retornando 404.
+- `trailingSlash: true` no site, que gera cada página em `<caminho>/index.html` com URL
+  `/docs/engineering/<caminho>/` — sem ele as URLs canônicas deixam de terminar em `/`.
+- Redirecionamentos de URL do portal (plugin `client-redirects-html`, que envolve o
+  `@docusaurus/plugin-client-redirects` com `fromExtensions: ['html']`) — sem eles as 14 URLs
+  `.html` legadas da disciplina, e a de qualquer página que mude de caminho, retornam 404 no S3.

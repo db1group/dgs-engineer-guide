@@ -1,6 +1,6 @@
 ---
 name: portal-do-guia
-description: This is the authoritative documentation of the Portal do guia domain. Cobre a porta de entrada do Engineering Guide DB1 — página inicial (hero e features), navbar com Radar de tecnologia e GitHub, footer, seletor de idioma pt-BR/en/es, seções guia e aceleradores no menu lateral, tema visual, busca local, fórmulas, redirecionamentos .html, publicação no S3 com cache, README e corte do site publicado. Use ao mexer em home, navegação, identidade, busca, deploy ou configuração do site.
+description: This is the authoritative documentation of the Portal do guia domain. Cobre a porta de entrada do Engineering Guide DB1 — página inicial (hero e features), navbar com Radar de tecnologia e GitHub, footer, seletor de idioma pt-BR/en/es, seções guia e aceleradores no menu lateral, tema visual, busca local, fórmulas, esquema de URL com barra final e redirecionamentos .html, publicação no S3 com cache, README e corte do site publicado. Use ao mexer em home, navegação, identidade, busca, deploy ou configuração do site.
 metadata:
   author: clovis-cli
   type: domain-skill
@@ -51,11 +51,15 @@ As dependências técnicas que precisam estar prontas antes de implementar o dom
 - Três idiomas: pt-BR (padrão) na raiz, inglês em `/en/` e espanhol em `/es/`.
 - O seletor de idioma fica na navbar com os rótulos `Português`, `English` e `Español`. Ao
   trocar de idioma, o visitante vai para a mesma página no idioma escolhido.
-- Cada página é publicada como `<caminho>.html` (por exemplo
-  `/docs/engineering/db1-way.html`, `/en/docs/engineering/db1-way.html`). Toda URL `.html`
-  publicada é contrato e continua respondendo no mesmo caminho.
-- Só os arquivos `.html` são publicados. Os links internos para páginas apontam para as URLs
-  terminadas em `.html`, que podem ser abertas e recarregadas diretamente no S3.
+- Cada página é publicada em `<caminho>/index.html` e sua URL canônica é `/<caminho>/` (por
+  exemplo `/docs/engineering/db1-way/`, `/en/docs/engineering/db1-way/`). Links internos, menu,
+  seletor de idioma, busca e navegação no cliente usam essa URL, que o S3 serve pelo index
+  document e pode ser aberta, recarregada e compartilhada.
+- As URLs `<caminho>.html` do site anterior são contrato e continuam respondendo: para cada
+  página o build grava `<caminho>.html`, que redireciona para `/<caminho>/`.
+- Motivo da decisão: o router do Docusaurus não preserva `.html` após a hidratação. Com páginas
+  publicadas só como `<caminho>.html`, a navegação no cliente e o seletor de idioma produziam
+  URLs sem extensão, que o S3 responde com 404 ao recarregar, compartilhar ou trocar de idioma.
 - Uma página só existe se existir em pt-BR; a tradução ocupa o mesmo caminho relativo no
   idioma. Página sem tradução aparece em pt-BR em `/en/` e `/es/`, o que é sempre um defeito a
   corrigir: em `/en/` e `/es/` nenhuma página pode aparecer em pt-BR.
@@ -133,11 +137,11 @@ Destinos, sempre no idioma corrente (com o prefixo `/en/` ou `/es/` quando aplic
 
 | Elemento | Destino |
 |---|---|
-| Botão principal (estilo de marca, preenchido) | `/docs/engineering/db1-way.html` |
-| Botão secundário (estilo alternativo) | `/dgs-components/easy-monitor/introduction.html` |
+| Botão principal (estilo de marca, preenchido) | `/docs/engineering/db1-way/` |
+| Botão secundário (estilo alternativo) | `/dgs-components/easy-monitor/introduction/` |
 | Card Radar de tecnologia | `https://techradar.db1.com.br` (externo, nova aba) |
-| Card Easy Monitor | `/dgs-components/easy-monitor/introduction.html` |
-| Card Easy Docs | `/dgs-components/easy-docs/introduction.html` |
+| Card Easy Monitor | `/dgs-components/easy-monitor/introduction/` |
+| Card Easy Docs | `/dgs-components/easy-docs/introduction/` |
 
 - O card inteiro é clicável; não há imagem no hero.
 - O bloco de texto do hero ocupa toda a largura disponível (largura máxima de 100%).
@@ -191,10 +195,13 @@ página Markdown de exemplo, blog, componentes e imagens de demonstração) é p
   suas entradas.
 - O conjunto inicial tem 15 entradas: 10 do bloco DevOps de `en` e `es`, 4 da pasta duplicada
   `easy-monitor-en` para `/en/dgs-components/easy-monitor/*` e 1 de
-  `/es/docs/qa/best-practices/qa-work-guideline.html` para `qa-work-guidelines.html`.
+  `/es/docs/qa/best-practices/qa-work-guideline.html` para `qa-work-guidelines/`.
+- Além dessas entradas, toda página tem o redirecionamento automático de `<caminho>.html` para
+  `/<caminho>/` (P2).
 - O redirecionamento precisa funcionar no S3 sem CloudFront: cada origem é publicada como o
-  arquivo `<origem>.html`, e o destino aponta para a URL `.html`. Um redirecionamento gravado
-  como `<origem>/index.html`, ou com destino sem extensão, retorna 404 no S3.
+  arquivo `<origem>.html`, e o destino aponta para a URL canônica `/<destino>/`. O plugin
+  oficial grava a origem em `<origem>.html/index.html`, que o S3 não responde diretamente em
+  `<origem>.html`; o build move esse arquivo para `<origem>.html`.
 - Seis origens contêm pasta com espaço (`work processes`, publicada como `%20`); o arquivo
   gerado tem espaço no nome e o comportamento é conferido no site publicado.
 
@@ -261,8 +268,8 @@ O site novo roda em paralelo ao publicado e só o substitui após comparação m
 - fórmulas da página Jeito DB1 de DevOps renderizadas;
 - busca em cada idioma, separadamente;
 - as 15 URLs de redirecionamento, com atenção às 6 com `%20`;
-- amostra de URLs `.html` de produção, que não podem ter mudado;
-- seletor de idioma;
+- amostra de URLs `.html` de produção, que precisam redirecionar para a URL canônica `/<caminho>/`;
+- seletor de idioma e navegação pelo menu, recarregando a página de destino;
 - os links de QA em espanhol, que no menu do legado apontavam para uma pasta inexistente
   (`Work Processes`) e retornavam 404, resolvendo.
 
@@ -275,8 +282,9 @@ assets com hash.
 | Contrato | Valor |
 |---|---|
 | Página inicial | `/`, `/en/`, `/es/` |
-| Seção guia | `/docs/<caminho>.html`, `/en/docs/<caminho>.html`, `/es/docs/<caminho>.html` |
-| Seção aceleradores | `/dgs-components/<caminho>.html` e equivalentes em `/en/` e `/es/` |
+| Seção guia | `/docs/<caminho>/`, `/en/docs/<caminho>/`, `/es/docs/<caminho>/` |
+| Seção aceleradores | `/dgs-components/<caminho>/` e equivalentes em `/en/` e `/es/` |
+| URL legada | `<URL canônica sem a barra final>.html`, redireciona para a URL canônica |
 | Favicon | `/img/favicon.ico` |
 | Logo | `/img/style/logo.png` |
 | E-book publicado | `/assets/ebooks/GEP_2021_EBOOK_ARQUITETURA.pdf` |
@@ -284,8 +292,8 @@ assets com hash.
 
 ## Restrições e validações
 
-- Toda URL `.html` publicada continua respondendo; URL removida ou renomeada recebe
-  redirecionamento (P11).
+- Toda URL `.html` publicada continua respondendo por redirecionamento; URL removida ou
+  renomeada recebe redirecionamento para o novo destino (P2, P11).
 - Links quebrados derrubam o build. Como a página inicial aponta para páginas de outros
   domínios (Jeito DB1 de Engenharia, introduções do Easy Monitor e do Easy Docs), o build
   completo exige que elas existam.

@@ -27,20 +27,18 @@ Cada item diz o que é a dependência e o que o domínio perde sem ela.
 - **`README.md` de contribuição** — sem ele quem adiciona página não conhece a convenção de
   pastas, frontmatter e publicação.
 
-- **`trailingSlash: false` e `onBrokenLinks: 'throw'` na configuração do site** — sem o
-  primeiro as páginas não são geradas como `<caminho>.html` e todas as URLs publicadas mudam;
-  sem o segundo um link quebrado chega à produção, porque o build é a única validação
-  automatizada.
+- **`trailingSlash: true` e `onBrokenLinks: 'throw'` na configuração do site** — sem o
+  primeiro as páginas saem como `<caminho>.html`, e as URLs sem extensão que o router gera
+  após a hidratação retornam 404 no S3; sem o segundo um link quebrado chega à produção, porque
+  o build é a única validação automatizada.
 - **`url: 'https://engineerguide.db1.com.br'` e `baseUrl: '/'`** — sem eles o sitemap, as URLs
   canônicas e os redirecionamentos com destino absoluto (de `easy-monitor-en` para `/en/`)
   apontam para o domínio errado.
-- **Pós-processamento local dos redirecionamentos no fim do build** — o plugin oficial grava
-  cada redirecionamento em `<origem>/index.html` com destino sem extensão, e o S3 sem CloudFront
-  responde 404 aos dois; sem o passo que move o arquivo para `<origem>.html` e acrescenta
-  `.html` ao destino relativo, nenhum dos 15 redirecionamentos funciona em produção.
-- **Pós-processamento de links internos de páginas no fim do build** — links locais que
-  correspondem a arquivos `.html` publicados recebem a extensão `.html` no `href`, para que a
-  navegação e o recarregamento funcionem no S3.
+- **Plugin local `plugins/client-redirects-html`** — envolve o plugin oficial com
+  `fromExtensions: ['html']`, acrescenta `.html` às origens da opção `redirects` e, no fim do
+  build, move cada redirecionamento de `<origem>.html/index.html` para `<origem>.html`. Sem ele
+  as URLs `.html` do site anterior e os 15 redirecionamentos não respondem diretamente no S3
+  sem CloudFront.
 - **`remark-math` + `rehype-katex` com a folha de estilo do KaTeX, configurados globalmente** —
   sem eles as fórmulas aparecem como LaTeX cru ou sem estilo; substituem o MathJax 3 que o
   legado carregava de `cdn.jsdelivr.net`.

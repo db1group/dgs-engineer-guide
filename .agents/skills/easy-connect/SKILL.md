@@ -39,7 +39,7 @@ práticas aprendidas em projetos anteriores. O conteúdo está em quatro página
 O domínio é dono das 4 páginas nos três idiomas (pt-BR, `en`, `es`), da ordem e dos rótulos das
 páginas dentro da categoria Easy Connect do menu, das URLs dessas páginas, dos avisos de Labs e
 das imagens em `/img/components/easy-connect/`. A moldura (cabeçalho, rodapé, seletor de idioma,
-busca, formato `.html` das URLs, mecanismo de redirecionamento, profundidade do sumário,
+busca, formato das URLs (`/<caminho>/`), mecanismo de redirecionamento, profundidade do sumário,
 publicação, estilo visual dos avisos, posição, rótulo e estado expandido da categoria de topo
 Easy Connect) pertence ao portal.
 
@@ -53,9 +53,10 @@ imagens — e as diferenças e imperfeições entre os idiomas estão em
 
 - **R1.** O acelerador tem 4 páginas, cada uma publicada em pt-BR, `en` e `es` no mesmo caminho
   relativo `easy-connect/<página>`. As URLs são contrato e seguem o padrão
-  `/dgs-components/easy-connect/<página>.html` em pt-BR,
-  `/en/dgs-components/easy-connect/<página>.html` e
-  `/es/dgs-components/easy-connect/<página>.html` (inventário em "Entidades e dados").
+  `/dgs-components/easy-connect/<página>/` em pt-BR,
+  `/en/dgs-components/easy-connect/<página>/` e
+  `/es/dgs-components/easy-connect/<página>/` (inventário em "Entidades e dados"). A URL legada
+  `<página>.html` de cada idioma continua respondendo por redirecionamento para a canônica.
 - **R2.** Toda página existe primeiro em pt-BR; as versões `en` e `es` são traduções no mesmo
   caminho, com o mesmo nome de arquivo. Uma página que aparece em pt-BR em `/en/` ou `/es/` está
   com a tradução ausente ou órfã, o que é defeito a corrigir.
@@ -63,8 +64,8 @@ imagens — e as diferenças e imperfeições entre os idiomas estão em
   `labs` e `best-practices`. A ordem no menu vem da posição declarada de cada página (R5), nunca
   da ordem alfabética do nome.
 - **R4.** Todas as URLs do acelerador são preservadas, por isso o domínio não tem
-  redirecionamentos. Toda URL `.html` do acelerador que vier a mudar de caminho ou deixar de
-  existir recebe redirecionamento para a URL nova, no mesmo idioma.
+  redirecionamentos. Toda URL do acelerador que vier a mudar de caminho ou deixar de existir
+  recebe redirecionamento da URL legada `.html` para a URL nova `/<caminho>/`, no mesmo idioma.
 
 ### Menu do acelerador
 
@@ -240,10 +241,10 @@ título de nível 1 em cada idioma:
 
 | URL | pt-BR | en | es |
 |---|---|---|---|
-| `/dgs-components/easy-connect/introduction.html` | Easy Connect | Easy Connect | Easy Connect |
-| `/dgs-components/easy-connect/getting-started.html` | Começando | Getting Started | Comenzando |
-| `/dgs-components/easy-connect/labs.html` | Labs | Labs | Labs |
-| `/dgs-components/easy-connect/best-practices.html` | Boas práticas | Best Practices | Buenas prácticas |
+| `/dgs-components/easy-connect/introduction/` | Easy Connect | Easy Connect | Easy Connect |
+| `/dgs-components/easy-connect/getting-started/` | Começando | Getting Started | Comenzando |
+| `/dgs-components/easy-connect/labs/` | Labs | Labs | Labs |
+| `/dgs-components/easy-connect/best-practices/` | Boas práticas | Best Practices | Buenas prácticas |
 
 Links e endereços externos publicados (iguais nos três idiomas):
 
@@ -269,7 +270,8 @@ Nos links externos de Começando e Labs o texto exibido é a própria URL.
   JSX, não é verificado pelo build e é conferido manualmente. Links externos, `localhost` e o
   endereço da intranet não são verificados.
 - Antes do corte da migração, a comparação lado a lado com o site publicado confere, nos três
-  idiomas: as 4 URLs `.html`, a ordem e os rótulos de R5, os links anterior/próxima de R7, o
+  idiomas: as 4 URLs `/<caminho>/` e o redirecionamento das `.html` legadas, a ordem e os
+  rótulos de R5, os links anterior/próxima de R7, o
   trecho formatado e o logotipo de R12, os dois avisos de R13 renderizados como bloco, a linha de
   login de R14 idêntica à publicada, as
   figuras de R15, os blocos de comando de R16 e os links de R18 e R19.

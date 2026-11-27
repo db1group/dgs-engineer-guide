@@ -39,8 +39,8 @@ projeto a partir dele, em quatro páginas:
 O domínio é dono das 4 páginas nos três idiomas (pt-BR, `en`, `es`), da ordem e dos rótulos
 das páginas dentro da categoria Golden Path do menu, das URLs dessas páginas e da sintaxe com
 que o conteúdo é publicado. A moldura (cabeçalho, rodapé, seletor de idioma, busca, formato
-`.html` das URLs, mecanismo de redirecionamento, profundidade do sumário, publicação, posição,
-rótulo e estado expandido da categoria de topo Golden Path) pertence ao portal.
+das URLs (`/<caminho>/`), mecanismo de redirecionamento, profundidade do sumário, publicação,
+posição, rótulo e estado expandido da categoria de topo Golden Path) pertence ao portal.
 
 O resumo do que cada página orienta — composição do scaffold, pré-requisitos, repositórios,
 comandos, portas, credenciais, estruturas de pastas, regras de arquitetura e bibliotecas — e as
@@ -52,18 +52,19 @@ diferenças entre os idiomas estão em [conteúdo normativo das páginas](refere
 
 - **R1.** O acelerador tem 4 páginas, cada uma publicada em pt-BR, `en` e `es` no mesmo caminho
   relativo `golden-path/<página>`. As URLs são contrato e seguem o padrão
-  `/dgs-components/golden-path/<página>.html` em pt-BR,
-  `/en/dgs-components/golden-path/<página>.html` e `/es/dgs-components/golden-path/<página>.html`
-  (inventário em "Entidades e dados").
+  `/dgs-components/golden-path/<página>/` em pt-BR,
+  `/en/dgs-components/golden-path/<página>/` e `/es/dgs-components/golden-path/<página>/`
+  (inventário em "Entidades e dados"). A URL legada `<página>.html` de cada idioma continua
+  respondendo por redirecionamento para a canônica.
 - **R2.** Toda página existe primeiro em pt-BR; as versões `en` e `es` são traduções no mesmo
   caminho, com o mesmo nome de arquivo. Uma página que aparece em pt-BR em `/en/` ou `/es/` está
   com a tradução ausente ou órfã, o que é defeito a corrigir.
 - **R3.** Os nomes das páginas não têm prefixo numérico: `introduction`, `getting-started`,
   `frontend` e `backend`. A ordem no menu vem da posição declarada de cada página (R5), nunca da
   ordem alfabética do nome.
-- **R4.** Toda URL `.html` do acelerador que mude de caminho ou deixe de existir recebe
-  redirecionamento para a URL nova, no mesmo idioma. As 4 URLs de R1 são as publicadas e o
-  domínio não tem redirecionamento.
+- **R4.** Toda URL do acelerador que mude de caminho ou deixe de existir recebe
+  redirecionamento da URL legada `.html` para a URL nova `/<caminho>/`, no mesmo idioma. As 4
+  URLs de R1 são as publicadas e o domínio não tem redirecionamento.
 
 ### Menu do acelerador
 
@@ -177,10 +178,10 @@ título de nível 1 em cada idioma:
 
 | URL | pt-BR | en | es |
 |---|---|---|---|
-| `/dgs-components/golden-path/introduction.html` | O que é o Golden Path? | What is the Golden Path? | ¿Qué es el Golden Path? |
-| `/dgs-components/golden-path/getting-started.html` | Vamos criar um novo projeto | Let's Create a New Project | Vamos a Crear un Nuevo Proyecto |
-| `/dgs-components/golden-path/frontend.html` | Frontend - React | Frontend - React | Frontend - React |
-| `/dgs-components/golden-path/backend.html` | Backend - .NET Core 8 | Backend - .NET Core 8 | Backend - .NET Core 8 |
+| `/dgs-components/golden-path/introduction/` | O que é o Golden Path? | What is the Golden Path? | ¿Qué es el Golden Path? |
+| `/dgs-components/golden-path/getting-started/` | Vamos criar um novo projeto | Let's Create a New Project | Vamos a Crear un Nuevo Proyecto |
+| `/dgs-components/golden-path/frontend/` | Frontend - React | Frontend - React | Frontend - React |
+| `/dgs-components/golden-path/backend/` | Backend - .NET Core 8 | Backend - .NET Core 8 | Backend - .NET Core 8 |
 
 Links externos publicados (iguais nos três idiomas, salvo indicação):
 
@@ -201,8 +202,9 @@ Links externos publicados (iguais nos três idiomas, salvo indicação):
   publicado com o build verde. Links externos, inclusive `localhost` e Azure DevOps, não são
   verificados.
 - Antes do corte da migração, a comparação lado a lado com o site publicado confere, nos três
-  idiomas: as 4 URLs `.html`, a ordem e os rótulos de R5, o alerta de R13, a quebra de linha de
-  R14, as estruturas de pastas em bloco de código (R12) e os links externos. O site publicado
+  idiomas: as 4 URLs `/<caminho>/` e o redirecionamento das `.html` legadas, a ordem e os
+  rótulos de R5, o alerta de R13, a quebra de linha de R14, as estruturas de pastas em bloco de
+  código (R12) e os links externos. O site publicado
   pela plataforma anterior mostra no sumário de Frontend e Backend apenas os títulos de nível 2;
   o sumário com níveis 2 a 6 nessas páginas (R11) é o comportamento decidido e não é
   regressão.

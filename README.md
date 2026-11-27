@@ -97,8 +97,8 @@ registre o redirecionamento na opção `redirects` do plugin `plugins/client-red
 [pluginClientRedirectsHtml, {redirects: [{from: '/caminho/antigo', to: '/caminho/novo'}]}]
 ```
 
-`from` é o caminho antigo sem extensão e `to` é um caminho do site ou uma URL absoluta. O build gera
-`<from>.html` em cada idioma, apontando para o destino terminado em `.html`. Um `to` interno
+`from` é o caminho antigo sem extensão e `to` é um caminho do site ou uma URL absoluta com barra
+final. O build gera `<from>.html` em cada idioma, apontando para `/<to>/`. Um `to` interno
 inexistente falha o build.
 
 ## Publicação
@@ -111,5 +111,6 @@ Todo push na branch `main` dispara o workflow `.github/workflows/prod-deploy-app
    primeiro os assets com nome em hash e cache longo, depois o HTML, o `sitemap.xml` e demais
    arquivos com cache curto e, por fim, a remoção dos arquivos obsoletos (`--delete`).
 
-Um build com falha não publica nada. Os links internos apontam para URLs `.html`, que o S3 serve
-diretamente.
+Um build com falha não publica nada. Cada página é publicada em `/<caminho>/` (arquivo
+`<caminho>/index.html`, servido pelo index document do S3), e o build grava `<caminho>.html`
+redirecionando para ela, para que as URLs `.html` antigas continuem respondendo.

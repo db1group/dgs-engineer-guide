@@ -84,7 +84,7 @@ const darkCodeTheme = {
 const config: Config = {
   title: 'Engineering Guide',
   tagline: 'Guia de engenharia da DB1 - Em busca da excelência técnica',
-  favicon: 'img/favicon.ico',
+  favicon: 'img/favicon-32.png',
 
   future: {
     v4: true,
@@ -92,7 +92,7 @@ const config: Config = {
 
   url: 'https://engineerguide.db1.com.br',
   baseUrl: '/',
-  trailingSlash: false,
+  trailingSlash: true,
 
   organizationName: 'db1group',
   projectName: 'dgs-engineer-guide',
@@ -132,24 +132,6 @@ const config: Config = {
             require.resolve('katex/dist/katex.min.css'),
             './src/css/custom.css',
           ],
-        },
-        sitemap: {
-          // O site Ã© publicado como `<caminho>.html`; as raÃ­zes de idioma
-          // (`/`, `/en/`, `/es/`) sÃ£o servidas por `index.html`.
-          createSitemapItems: async (params) => {
-            const {defaultCreateSitemapItems, ...rest} = params;
-            const items = await defaultCreateSitemapItems(rest);
-            return items.map((item) => {
-              const {pathname} = new URL(item.url);
-              if (item.url.endsWith('/')) {
-                return item;
-              }
-              if (/^\/(en|es)$/.test(pathname)) {
-                return {...item, url: `${item.url}/`};
-              }
-              return {...item, url: `${item.url}.html`};
-            });
-          },
         },
       } satisfies Preset.Options,
     ],
@@ -194,19 +176,19 @@ const config: Config = {
           },
           {
             from: '/dgs-components/easy-monitor-en/introduction',
-            to: 'https://engineerguide.db1.com.br/en/dgs-components/easy-monitor/introduction.html',
+            to: 'https://engineerguide.db1.com.br/en/dgs-components/easy-monitor/introduction/',
           },
           {
             from: '/dgs-components/easy-monitor-en/getting-started',
-            to: 'https://engineerguide.db1.com.br/en/dgs-components/easy-monitor/getting-started.html',
+            to: 'https://engineerguide.db1.com.br/en/dgs-components/easy-monitor/getting-started/',
           },
           {
             from: '/dgs-components/easy-monitor-en/otel-install',
-            to: 'https://engineerguide.db1.com.br/en/dgs-components/easy-monitor/otel-install.html',
+            to: 'https://engineerguide.db1.com.br/en/dgs-components/easy-monitor/otel-install/',
           },
           {
             from: '/dgs-components/easy-monitor-en/app-instrumentation',
-            to: 'https://engineerguide.db1.com.br/en/dgs-components/easy-monitor/app-instrumentation.html',
+            to: 'https://engineerguide.db1.com.br/en/dgs-components/easy-monitor/app-instrumentation/',
           },
         ],
       },

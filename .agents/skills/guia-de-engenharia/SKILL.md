@@ -35,7 +35,7 @@ blocos:
 O domínio é dono das 14 páginas da disciplina nos três idiomas (pt-BR, `en`, `es`), da
 estrutura interna do grupo Engenharia no menu (subcategorias, ordem, rótulos e estado inicial),
 das URLs dessas páginas e das referências a imagens e arquivos que elas fazem. A moldura do site
-— navbar, footer, seletor de idioma, busca, formato `.html` das URLs, mecanismo de
+— navbar, footer, seletor de idioma, busca, formato das URLs (`/<caminho>/`), mecanismo de
 redirecionamento, publicação e o rótulo e a posição do grupo de topo (Engenharia, en
 `Engineering`, es `Ingeniería`, primeiro grupo do guia, expandido) — é regra do portal.
 
@@ -48,21 +48,23 @@ técnicas do domínio estão em [dependências técnicas](references/technical-d
 ### Páginas, idiomas e URLs
 
 - **R1.** A disciplina tem 14 páginas, cada uma publicada em pt-BR, `en` e `es` no mesmo caminho
-  relativo. As URLs são contrato: `/docs/<caminho>.html` em pt-BR, `/en/docs/<caminho>.html` e
-  `/es/docs/<caminho>.html` (inventário em "Entidades e dados").
+  relativo. As URLs são contrato: `/docs/<caminho>/` em pt-BR, `/en/docs/<caminho>/` e
+  `/es/docs/<caminho>/` (inventário em "Entidades e dados"). A URL legada `<caminho>.html` de
+  cada idioma continua respondendo por redirecionamento para a canônica.
 - **R2.** Toda página existe primeiro em pt-BR; `en` e `es` são traduções no mesmo caminho. Uma
   página que aparece em pt-BR em `/en/` ou `/es/` está com a tradução ausente ou fora do caminho,
   o que é defeito a corrigir.
-- **R3.** O nome `SOLID` fica em maiúsculas na URL (`/docs/engineering/best-practices/SOLID.html`).
-  A hospedagem diferencia maiúsculas de minúsculas: `/docs/engineering/best-practices/solid.html`
+- **R3.** O nome `SOLID` fica em maiúsculas na URL (`/docs/engineering/best-practices/SOLID/`).
+  A hospedagem diferencia maiúsculas de minúsculas: `/docs/engineering/best-practices/solid/`
   não existe.
-- **R4.** O Jeito DB1 de Engenharia (`/docs/engineering/db1-way.html` e equivalentes em `/en/` e
+- **R4.** O Jeito DB1 de Engenharia (`/docs/engineering/db1-way/` e equivalentes em `/en/` e
   `/es/`) é o destino fixo do botão principal da página inicial. Mudar o caminho dessa página
   quebra a home e o build; a mudança exige atualizar a chamada da home e redirecionar a URL
   antiga.
-- **R5.** Toda URL `.html` da disciplina que mude de caminho ou deixe de existir recebe
-  redirecionamento para a URL nova, no mesmo idioma. Uma página movida de pasta que precise
-  manter a URL declara, nos três idiomas, o `slug` com o caminho publicado.
+- **R5.** Toda URL da disciplina que mude de caminho ou deixe de existir recebe
+  redirecionamento da URL legada `.html` para a URL nova `/<caminho>/`, no mesmo idioma. Uma
+  página movida de pasta que precise manter a URL declara, nos três idiomas, o `slug` com o
+  caminho publicado.
 
 ### Menu da disciplina
 
@@ -97,9 +99,9 @@ técnicas do domínio estão em [dependências técnicas](references/technical-d
   automatizados e que contém, aninhada, a página Uso de atributos data-testid. As duas páginas
   ficam em uma pasta própria da categoria (`docs/docs/engineering/best-practices/automated-test/`) e
   mantêm, nos três idiomas, as URLs no nível de Práticas Recomendadas, declaradas por `slug`:
-  `/docs/engineering/best-practices/automated-test.html` e
-  `/docs/engineering/best-practices/datatestid-attributes-usage.html`.
-- **R9.** A página Acordos técnicos (`/docs/engineering/best-practices/technical-agreements.html`)
+  `/docs/engineering/best-practices/automated-test/` e
+  `/docs/engineering/best-practices/datatestid-attributes-usage/`.
+- **R9.** A página Acordos técnicos (`/docs/engineering/best-practices/technical-agreements/`)
   é publicada nos três idiomas fora do menu e fora da sequência de links anterior/próxima,
   acessível pela URL. A marcação de página fora do menu (`unlisted`) é declarada nos três
   idiomas.
@@ -141,7 +143,7 @@ técnicas do domínio estão em [dependências técnicas](references/technical-d
   destino, no mesmo idioma, e o build falha se o destino não existir. Os links internos
   existentes, nos três idiomas, são: Testes automatizados → SOLID; Guia de estilos → CI/CD e
   Revisão de código; Acordos técnicos → Guia de estilos. O link de Testes automatizados para
-  SOLID resolve para `/docs/engineering/best-practices/SOLID.html` com a página agrupada na pasta
+  SOLID resolve para `/docs/engineering/best-practices/SOLID/` com a página agrupada na pasta
   da categoria (R8).
 - **R16.** Imagens e arquivos são referenciados pelo caminho absoluto a partir da raiz do site,
   nos três idiomas, e cada referência precisa resolver para um arquivo existente:
@@ -208,20 +210,20 @@ caminho do arquivo pt-BR relativo à raiz `docs/` da instância única do plugin
 
 | ID do documento | URL | No menu |
 |---|---|---|
-| `docs/engineering/db1-way` | `/docs/engineering/db1-way.html` | sim |
-| `docs/engineering/best-practices/technical-documentation` | `/docs/engineering/best-practices/technical-documentation.html` | sim |
-| `docs/engineering/best-practices/ci-cd` | `/docs/engineering/best-practices/ci-cd.html` | sim |
-| `docs/engineering/best-practices/automated-test/automated-test` | `/docs/engineering/best-practices/automated-test.html` | sim (rótulo da categoria) |
-| `docs/engineering/best-practices/automated-test/datatestid-attributes-usage` | `/docs/engineering/best-practices/datatestid-attributes-usage.html` | sim |
-| `docs/engineering/best-practices/code-review` | `/docs/engineering/best-practices/code-review.html` | sim |
-| `docs/engineering/best-practices/code-style` | `/docs/engineering/best-practices/code-style.html` | sim |
-| `docs/engineering/best-practices/observability` | `/docs/engineering/best-practices/observability.html` | sim |
-| `docs/engineering/best-practices/SOLID` | `/docs/engineering/best-practices/SOLID.html` | sim |
-| `docs/engineering/best-practices/versioning-strategy` | `/docs/engineering/best-practices/versioning-strategy.html` | sim |
-| `docs/engineering/best-practices/postmortem-practice` | `/docs/engineering/best-practices/postmortem-practice.html` | sim |
-| `docs/engineering/best-practices/development-flow` | `/docs/engineering/best-practices/development-flow.html` | sim |
-| `docs/engineering/best-practices/technical-agreements` | `/docs/engineering/best-practices/technical-agreements.html` | não (R9) |
-| `docs/engineering/career/seniorities` | `/docs/engineering/career/seniorities.html` | sim |
+| `docs/engineering/db1-way` | `/docs/engineering/db1-way/` | sim |
+| `docs/engineering/best-practices/technical-documentation` | `/docs/engineering/best-practices/technical-documentation/` | sim |
+| `docs/engineering/best-practices/ci-cd` | `/docs/engineering/best-practices/ci-cd/` | sim |
+| `docs/engineering/best-practices/automated-test/automated-test` | `/docs/engineering/best-practices/automated-test/` | sim (rótulo da categoria) |
+| `docs/engineering/best-practices/automated-test/datatestid-attributes-usage` | `/docs/engineering/best-practices/datatestid-attributes-usage/` | sim |
+| `docs/engineering/best-practices/code-review` | `/docs/engineering/best-practices/code-review/` | sim |
+| `docs/engineering/best-practices/code-style` | `/docs/engineering/best-practices/code-style/` | sim |
+| `docs/engineering/best-practices/observability` | `/docs/engineering/best-practices/observability/` | sim |
+| `docs/engineering/best-practices/SOLID` | `/docs/engineering/best-practices/SOLID/` | sim |
+| `docs/engineering/best-practices/versioning-strategy` | `/docs/engineering/best-practices/versioning-strategy/` | sim |
+| `docs/engineering/best-practices/postmortem-practice` | `/docs/engineering/best-practices/postmortem-practice/` | sim |
+| `docs/engineering/best-practices/development-flow` | `/docs/engineering/best-practices/development-flow/` | sim |
+| `docs/engineering/best-practices/technical-agreements` | `/docs/engineering/best-practices/technical-agreements/` | não (R9) |
+| `docs/engineering/career/seniorities` | `/docs/engineering/career/seniorities/` | sim |
 
 ### Títulos das páginas
 
@@ -257,7 +259,8 @@ remove um arquivo compartilhado.
   é publicada com o build verde. Links externos das páginas não são verificados pelo build.
 - Os arquivos de conteúdo ficam em UTF-8 sem BOM, com todos os acentos.
 - Antes do corte da migração, a comparação lado a lado com o site publicado confere, nos três
-  idiomas: as 14 URLs `.html`, a estrutura e os rótulos de R6, a ausência de Acordos técnicos no
+  idiomas: as 14 URLs `/<caminho>/` e o redirecionamento das `.html` legadas, a estrutura e os
+  rótulos de R6, a ausência de Acordos técnicos no
   menu com a URL respondendo, o estado recolhido das subcategorias (R7), as imagens e links de
   R16 (inclusive os dois de CI/CD em espanhol), o e-book e a faixa `<60%` da tabela de saúde em
   `en` e `es` (R14).

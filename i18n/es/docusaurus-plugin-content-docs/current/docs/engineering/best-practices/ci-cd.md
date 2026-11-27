@@ -30,13 +30,13 @@ Aunque los conceptos de CI/CD no son difíciles de entender, hay algunas buenas 
 
 Existen varias herramientas para implementar CI/CD, y elegir la mejor depende de las necesidades específicas del proyecto y del equipo de desarrollo. Algunas de las herramientas más populares para CI/CD son:
 
-1. <a href="https://azure.microsoft.com/pt-br/products/devops/pipelines" target="_blank" rel="noreferrer">Azure DevOps Pipeline</a> : Una solución propietaria de Microsoft;
-2. <a href="https://www.jenkins.io" target="_blank" rel="noreferrer">Jenkins</a> : Una herramienta de automatización de código abierto que es altamente configurable y personalizable.
-3\. 3\. <a href="https://about.gitlab.com" target="_blank" rel="noreferrer">GitLab</a> ;
-4. <a href="https://circleci.com" target="_blank" rel="noreferrer">CircleCI</a> ;
-5. <a href="https://www.travis-ci.com" target="_blank" rel="noreferrer">Travis CI</a> ;
-6. <a href="https://www.atlassian.com/br/software/bamboo" target="_blank" rel="noreferrer">Bamboo</a> : Una solución propietaria de Atlassian;
-7. <a href="https://www.jetbrains.com/teamcity/" target="_blank" rel="noreferrer">TeamCity</a> : Una solución propietaria de Jetbrains.
+1. <a href="https://azure.microsoft.com/pt-br/products/devops/pipelines" target="_blank" rel="noreferrer">Azure DevOps Pipeline</a>: Una solución propietaria de Microsoft;
+2. <a href="https://www.jenkins.io" target="_blank" rel="noreferrer">Jenkins</a>: Una herramienta de automatización de código abierto que es altamente configurable y personalizable.
+3\. 3\. <a href="https://about.gitlab.com" target="_blank" rel="noreferrer">GitLab</a>;
+4. <a href="https://circleci.com" target="_blank" rel="noreferrer">CircleCI</a>;
+5. <a href="https://www.travis-ci.com" target="_blank" rel="noreferrer">Travis CI</a>;
+6. <a href="https://www.atlassian.com/br/software/bamboo" target="_blank" rel="noreferrer">Bamboo</a>: Una solución propietaria de Atlassian;
+7. <a href="https://www.jetbrains.com/teamcity/" target="_blank" rel="noreferrer">TeamCity</a>: Una solución propietaria de Jetbrains.
 
 Como ya se ha dicho, la creación de un canal de CI/CD eficaz depende tanto del equipo y de la cultura organizativa como de los procesos y herramientas que se utilicen. Se basan en la ruptura de los silos tradicionales entre desarrolladores, probadores y operaciones, y fomentan la colaboración entre equipos.
 

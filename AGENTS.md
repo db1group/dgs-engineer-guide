@@ -85,8 +85,8 @@ usa credenciais AWS via OIDC com a variável de repositório `vars.AWS_DEPLOY_RO
 
 - **i18n:** pt-BR na raiz, `en` em `/en/` e `es` em `/es/`, o mesmo esquema de URL do site
   publicado.
-- **Assinatura das rotas:** toda URL `.html` publicada continua respondendo no mesmo caminho; URL
-  removida ou renomeada recebe redirecionamento.
+- **Assinatura das rotas:** toda URL `.html` publicada continua respondendo, redirecionando para a
+  URL canônica `/<caminho>/`; URL removida ou renomeada recebe redirecionamento.
 - **Conteúdo preservado:** o texto das páginas não é reescrito nem revisado. Ajustes de sintaxe
   para MDX 3, correções de link e de imagem, metadados de frontmatter e a tradução do bloco DevOps
   para `en`/`es` não contam como reescrita.
@@ -101,15 +101,18 @@ usa credenciais AWS via OIDC com a variável de repositório `vars.AWS_DEPLOY_RO
 
 ## Convenções
 
-- **URLs `.html`:** `trailingSlash: false` gera cada página como `<caminho>.html`. Só os arquivos
-  `.html` são publicados; os links internos para páginas apontam para esses arquivos, que podem
-  ser abertos e recarregados diretamente no S3.
+- **URLs com barra final:** `trailingSlash: true` gera cada página como `<caminho>/index.html`,
+  publicada em `/<caminho>/`; links internos, menu, seletor de idioma e navegação no cliente usam
+  essa URL, que o S3 serve pelo index document. O plugin local `plugins/client-redirects-html`
+  (plugin oficial com `fromExtensions: ['html']`) grava `<caminho>.html` redirecionando para ela,
+  preservando as URLs do site anterior. `trailingSlash: false` foi descartado porque o router do
+  Docusaurus gera URLs sem `.html` após a hidratação, e elas retornam 404 no S3.
 - **Links quebrados:** `onBrokenLinks: 'throw'`.
 - **Assets:** ficam em `static/` e são referenciados por caminho absoluto (`/img/...`,
   `/assets/ebooks/...`). O S3 diferencia maiúsculas: a caixa de nomes de arquivo e pastas é
   preservada.
 - **Publicação:** `.github/workflows/prod-deploy-app.yaml` publica `build/` em duas passadas de
-  `aws s3 sync` — primeiro os assets imutáveis com cache longo, depois `.html`, `sitemap.xml` e
+  `aws s3 sync` — primeiro os assets imutáveis com cache longo, depois o HTML, `sitemap.xml` e
   afins com cache curto — e só então aplica `--delete`. HTML com cache longo faria clientes pedirem
   assets já removidos.
 - **Gerenciador de pacotes:** Yarn 4.5.3 (`packageManager: "yarn@4.5.3"`, `.yarnrc.yml`,

@@ -41,9 +41,9 @@ páginas:
 O domínio é dono das 5 páginas nos três idiomas (pt-BR, `en`, `es`), da ordem e dos rótulos das
 páginas dentro da categoria Easy Docs do menu, das URLs dessas páginas e da imagem em
 `/img/components/easy-docs/`. A moldura (cabeçalho, rodapé, seletor de idioma, busca, formato
-`.html` das URLs, mecanismo de redirecionamento, profundidade do sumário, publicação, textos e
-destinos da página inicial, posição, rótulo e estado expandido da categoria de topo Easy Docs)
-pertence ao portal.
+das URLs (`/<caminho>/`), mecanismo de redirecionamento, profundidade do sumário, publicação,
+textos e destinos da página inicial, posição, rótulo e estado expandido da categoria de topo
+Easy Docs) pertence ao portal.
 
 O que cada página orienta — títulos por idioma, comandos, contrato da API, exemplos de código,
 links, imagem — e as diferenças e imperfeições entre os idiomas estão em
@@ -55,9 +55,10 @@ links, imagem — e as diferenças e imperfeições entre os idiomas estão em
 
 - **R1.** O acelerador tem 5 páginas, cada uma publicada em pt-BR, `en` e `es` no mesmo caminho
   relativo `easy-docs/<página>`. As URLs são contrato e seguem o padrão
-  `/dgs-components/easy-docs/<página>.html` em pt-BR,
-  `/en/dgs-components/easy-docs/<página>.html` e `/es/dgs-components/easy-docs/<página>.html`
-  (inventário em "Entidades e dados").
+  `/dgs-components/easy-docs/<página>/` em pt-BR,
+  `/en/dgs-components/easy-docs/<página>/` e `/es/dgs-components/easy-docs/<página>/`
+  (inventário em "Entidades e dados"). A URL legada `<página>.html` de cada idioma continua
+  respondendo por redirecionamento para a canônica.
 - **R2.** Toda página existe primeiro em pt-BR; as versões `en` e `es` são traduções no mesmo
   caminho, com o mesmo nome de arquivo. Uma página que aparece em pt-BR em `/en/` ou `/es/` está
   com a tradução ausente ou órfã, o que é defeito a corrigir.
@@ -65,8 +66,8 @@ links, imagem — e as diferenças e imperfeições entre os idiomas estão em
   `first-component`, `themes` e `deploy`. A ordem no menu vem da posição declarada de cada
   página (R5), nunca da ordem alfabética do nome.
 - **R4.** Todas as URLs do acelerador são preservadas, por isso o domínio não tem
-  redirecionamentos. Toda URL `.html` do acelerador que vier a mudar de caminho ou deixar de
-  existir recebe redirecionamento para a URL nova, no mesmo idioma.
+  redirecionamentos. Toda URL do acelerador que vier a mudar de caminho ou deixar de existir
+  recebe redirecionamento da URL legada `.html` para a URL nova `/<caminho>/`, no mesmo idioma.
 
 ### Menu do acelerador
 
@@ -91,7 +92,7 @@ links, imagem — e as diferenças e imperfeições entre os idiomas estão em
   Monitor); a página seguinte a Deploy é a primeira página do acelerador seguinte (Introdução,
   do Easy Connect).
 - **R8.** O acelerador é alcançado pelo menu da seção Aceleradores, pela busca e pelo card Easy
-  Docs da página inicial, que leva a `/dgs-components/easy-docs/introduction.html` no idioma
+  Docs da página inicial, que leva a `/dgs-components/easy-docs/introduction/` no idioma
   corrente. Por isso a página `introduction` não pode mudar de URL nem sair do site sem que o
   portal mude o destino do card; o build falha se ela não existir em algum idioma. Nenhuma
   página do guia ou de outro acelerador aponta para o Easy Docs.
@@ -198,11 +199,11 @@ título de nível 1 em cada idioma:
 
 | URL | pt-BR | en | es |
 |---|---|---|---|
-| `/dgs-components/easy-docs/introduction.html` | Easy Docs | Easy Docs | Easy Docs |
-| `/dgs-components/easy-docs/getting-started.html` | Começando | Getting Started | Empezando |
-| `/dgs-components/easy-docs/first-component.html` | Nosso primeiro componente | Our First Component | Nuestro primer componente |
-| `/dgs-components/easy-docs/themes.html` | Temas | Themes | Temas |
-| `/dgs-components/easy-docs/deploy.html` | Deploy | Deploy | Despliegue |
+| `/dgs-components/easy-docs/introduction/` | Easy Docs | Easy Docs | Easy Docs |
+| `/dgs-components/easy-docs/getting-started/` | Começando | Getting Started | Empezando |
+| `/dgs-components/easy-docs/first-component/` | Nosso primeiro componente | Our First Component | Nuestro primer componente |
+| `/dgs-components/easy-docs/themes/` | Temas | Themes | Temas |
+| `/dgs-components/easy-docs/deploy/` | Deploy | Deploy | Despliegue |
 
 Contrato da API descrito nas páginas (assunto do conteúdo, não serviço do site):
 
@@ -231,7 +232,8 @@ Links e endereços externos publicados (iguais nos três idiomas):
   quebrado; o acelerador só é publicado com o build verde. Links externos e endereços
   `localhost` não são verificados.
 - Antes do corte da migração, a comparação lado a lado com o site publicado confere, nos três
-  idiomas: as 5 URLs `.html`, a ordem e os rótulos de R5, os links anterior/próxima de R7, a
+  idiomas: as 5 URLs `/<caminho>/` e o redirecionamento das `.html` legadas, a ordem e os
+  rótulos de R5, os links anterior/próxima de R7, a
   figura de R14, os blocos de código com seu conteúdo literal (R12), o comentário invisível de
   R13, o link do Storybook e a chamada do card Easy Docs da página inicial para a Introdução.
 

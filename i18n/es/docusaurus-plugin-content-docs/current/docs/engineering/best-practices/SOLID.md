@@ -9,8 +9,8 @@ Ahora que hemos captado su atención con el título "SOLID", es el momento de de
 
 Para empezar, hay dos principios recomendados que le obligarán a no crear código que no necesita o no va a utilizar. Cada vez que creamos software hay una fuerza que nos obliga a crear un bazooka para matar una mosca, esa exageración cuesta tiempo, esfuerzo y dinero. Estos 2 principios te enseñarán a reconsiderar:
 
-1. <a href="https://martinfowler.com/bliki/Yagni.html" target="_blank" rel="noreferrer">YAGNI (You ain't gonna need it)</a> ;
-2. <a href="https://dev.to/kwereutosu/the-k-i-s-s-principle-in-programming-1jfg" target="_blank" rel="noreferrer">KISS (Keep it stupid simple)</a> .
+1. <a href="https://martinfowler.com/bliki/Yagni.html" target="_blank" rel="noreferrer">YAGNI (You ain't gonna need it)</a>;
+2. <a href="https://dev.to/kwereutosu/the-k-i-s-s-principle-in-programming-1jfg" target="_blank" rel="noreferrer">KISS (Keep it stupid simple)</a>.
 
 Con esto no queremos decir que no debas pensar en el futuro y en lo bien definidas que tienen que estar las cosas. Hay un montón de opciones técnicas que nos obligarán a escribir más código del que podríamos y muchas veces es lo correcto, lo que hay que hacer es encontrar un equilibrio y sopesar cada decisión. Implementar la letra "O" de SOLID nos ayudará a mantener el código fácil de cambiar para adaptarlo a lo largo del tiempo (hablaremos de ello más adelante en este post). Seguir este principio nos permitirá posponer las decisiones técnicas y no crear excesos en nuestras implementaciones técnicas.
 

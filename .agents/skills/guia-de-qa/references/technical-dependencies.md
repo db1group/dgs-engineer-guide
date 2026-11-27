@@ -17,7 +17,7 @@ Cada item diz o que é a dependência e o que o domínio perde sem ela.
 
 - Plugin de docs, na instância única do site, com `numberPrefixParser: false`, preservando os prefixos numéricos no
   ID do documento — sem ele os prefixos `1-` a `10-` são removidos do ID e da URL, e as dez URLs
-  `.html` publicadas das práticas mudam.
+  publicadas das práticas mudam.
 - `themeConfig.tableOfContents.maxHeadingLevel: 6` na configuração do site, que sustenta o
   sumário com títulos de nível 2 a 6 — as páginas de QA usam títulos só até o nível 3, então sem
   ele o sumário atual não muda, mas títulos de nível 4 a 6 adicionados às páginas ficam fora do
@@ -42,11 +42,14 @@ Cada item diz o que é a dependência e o que o domínio perde sem ela.
   espanhola das diretrizes gravada como `qa-work-guidelines.md` — sem ela a página aparece em
   pt-BR em `/en/` ou `/es/`, e um arquivo `es` com o nome `qa-work-guideline.md` fica órfão e é
   ignorado.
-- Plugin local `client-redirects-html` do portal, que envolve o
-  `@docusaurus/plugin-client-redirects` e grava o redirecionamento das diretrizes em espanhol como
-  `qa-work-guideline.html` com destino `qa-work-guidelines.html` — sem ele o redirecionamento fica
-  em `qa-work-guideline/index.html` com destino sem extensão, e o S3 responde 404 à URL
-  `qa-work-guideline.html` e ao destino.
+- `trailingSlash: true` no site, que gera cada página em `<caminho>/index.html` com URL
+  `/docs/qa/<caminho>/`, e o plugin local `client-redirects-html` do portal, que envolve o
+  `@docusaurus/plugin-client-redirects` com `fromExtensions: ['html']` e grava `<caminho>.html`
+  redirecionando para `/<caminho>/` em toda página — sem ele as 13 URLs `.html` legadas da
+  disciplina respondem 404 no S3. O mesmo plugin grava o redirecionamento das diretrizes em
+  espanhol como `qa-work-guideline.html` com destino
+  `/es/docs/qa/best-practices/qa-work-guidelines/` — sem ele a URL `qa-work-guideline.html`
+  responde 404.
 - Imagens `bug.png`, `shift-left-approach.png` e `test-tradeoff.png` em `static/img/docs/`,
   servidas em `/img/docs/` — sem elas as figuras de Gestão de defeitos e Shift-Left e o link da
   pirâmide de testes quebram e o build falha.

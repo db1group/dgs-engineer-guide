@@ -9,8 +9,8 @@ Now that we got your attention with the "SOLID" title, it's time to say that the
 
 To start there are two recommended principles that will force you not to create code you don't need or won't use. Everytime we create software there's a compeling force telling us to create a bazooka to kill a fly, that overkill costs time, effort and money. Those 2 principles will teach you tu reconsider:
 
-1. <a href="https://martinfowler.com/bliki/Yagni.html" target="_blank" rel="noreferrer">YAGNI (You ain't gonna need it)</a> ;
-2. <a href="https://dev.to/kwereutosu/the-k-i-s-s-principle-in-programming-1jfg" target="_blank" rel="noreferrer">KISS (Keep it stupid simple)</a> .
+1. <a href="https://martinfowler.com/bliki/Yagni.html" target="_blank" rel="noreferrer">YAGNI (You ain't gonna need it)</a>;
+2. <a href="https://dev.to/kwereutosu/the-k-i-s-s-principle-in-programming-1jfg" target="_blank" rel="noreferrer">KISS (Keep it stupid simple)</a>.
 
 By stating this we are not saying you shouldn't think about the future and how well-defined things needs to be. There are a bunch of technical choices that will force us to write more code than we could and many times it's the right thing to do, what you need is to find a balance and weigh each decision. Implementing the letter "O" of SOLID will help us keep the code easy to change to adapt it through time (we will discuss about that later in this post). Following this principle will allow us to postpone technical decisions and not creating overkill for our technical implementations.
 

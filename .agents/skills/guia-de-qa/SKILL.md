@@ -36,7 +36,7 @@ O domínio é dono das 13 páginas da disciplina nos três idiomas (pt-BR, `en`,
 estrutura interna da categoria QA no menu (subcategorias, ordem e rótulos), das URLs dessas
 páginas, do redirecionamento da URL antiga das diretrizes em espanhol e das referências a
 imagens e arquivos que as páginas fazem. A moldura (cabeçalho, rodapé, seletor de idioma, busca,
-formato `.html` das URLs, mecanismo de redirecionamento, publicação, posição e rótulo da
+formato das URLs (`/<caminho>/`), mecanismo de redirecionamento, publicação, posição e rótulo da
 categoria de topo QA) pertence ao portal.
 
 O resumo normativo do que cada página orienta — critérios, códigos, listas, faixas e níveis
@@ -47,24 +47,26 @@ que a DB1 defende — está em [conteúdo normativo das páginas](references/con
 ### Páginas, idiomas e URLs
 
 - **R1.** A disciplina tem 13 páginas, cada uma publicada em pt-BR, `en` e `es` no mesmo
-  caminho relativo. As URLs são contrato e seguem o padrão `/docs/<caminho>.html` em pt-BR,
-  `/en/docs/<caminho>.html` e `/es/docs/<caminho>.html` (inventário em "Entidades e dados").
+  caminho relativo. As URLs são contrato e seguem o padrão `/docs/<caminho>/` em pt-BR,
+  `/en/docs/<caminho>/` e `/es/docs/<caminho>/` (inventário em "Entidades e dados"). A URL
+  legada `<caminho>.html` de cada idioma continua respondendo por redirecionamento para a
+  canônica.
 - **R2.** Toda página existe primeiro em pt-BR; as versões `en` e `es` são traduções no mesmo
   caminho, com o mesmo nome de arquivo. Uma página que aparece em pt-BR em `/en/` ou `/es/` está
   com a tradução ausente ou órfã, o que é defeito a corrigir.
 - **R3.** Os prefixos numéricos `1-` a `10-` das práticas fazem parte da URL publicada e são
-  preservados (`/docs/qa/best-practices/7-bug-management-and-retests.html`). A ordem no menu não
+  preservados (`/docs/qa/best-practices/7-bug-management-and-retests/`). A ordem no menu não
   vem do prefixo: vem da posição declarada de cada página (R7). Adicionar, remover ou trocar um
   prefixo muda a URL e exige redirecionamento (R5).
 - **R4.** Os nomes publicados mantêm a grafia original, inclusive quando irregular:
   `1-meetings-and-cerimonies` (com `cerimonies`) e `career/qa_seniorities` (com sublinhado). A
   hospedagem diferencia maiúsculas de minúsculas e não normaliza o nome.
-- **R5.** Toda URL `.html` da disciplina que mude de caminho ou deixe de existir recebe
-  redirecionamento para a URL nova, no mesmo idioma.
+- **R5.** Toda URL da disciplina que mude de caminho ou deixe de existir recebe
+  redirecionamento da URL legada `.html` para a URL nova `/<caminho>/`, no mesmo idioma.
 - **R6.** As diretrizes de trabalho do QA ficam em `qa-work-guidelines` nos três idiomas. A URL
   espanhola publicada anteriormente com o nome no singular,
   `/es/docs/qa/best-practices/qa-work-guideline.html`, redireciona para
-  `/es/docs/qa/best-practices/qa-work-guidelines.html`. O redirecionamento é declarado uma vez,
+  `/es/docs/qa/best-practices/qa-work-guidelines/`. O redirecionamento é declarado uma vez,
   sem prefixo de idioma, e por isso também é publicado em
   `/docs/qa/best-practices/qa-work-guideline.html` e
   `/en/docs/qa/best-practices/qa-work-guideline.html`, levando às diretrizes do idioma
@@ -100,7 +102,7 @@ que a DB1 defende — está em [conteúdo normativo das páginas](references/con
 - **R9.** Todas as 13 páginas estão no menu; a disciplina não tem página publicada fora do menu.
   Os links anterior/próxima seguem a ordem de R7.
 - **R10.** Cada item do menu leva à página correspondente do mesmo idioma. Os itens de Práticas
-  Recomendadas em espanhol levam a `/es/docs/qa/best-practices/<página>.html`. O caminho
+  Recomendadas em espanhol levam a `/es/docs/qa/best-practices/<página>/`. O caminho
   `/es/docs/qa/best-practices/Work Processes/...` nunca teve páginas publicadas: não é destino de
   menu e não recebe redirecionamento.
 - **R11.** Os rótulos Práticas Recomendadas e Carreira se repetem nas disciplinas Engenharia e
@@ -154,20 +156,20 @@ que a DB1 defende — está em [conteúdo normativo das páginas](references/con
 ### Links e imagens
 
 - **R16.** Links internos entre páginas da disciplina são escritos como caminho relativo do
-  arquivo `.md` de destino e publicados com a URL `.html` da página. Os links internos existentes
-  são todos em pt-BR:
+  arquivo `.md` de destino e publicados com a URL `/<caminho>/` da página. Os links internos
+  existentes são todos em pt-BR:
 
   | Página de origem | Texto do link | Destino |
   |---|---|---|
-  | Diretrizes de Trabalho do QA (diretriz 2) | Execução de testes | `/docs/qa/best-practices/4-test-execution.html` |
-  | Diretrizes de Trabalho do QA (diretriz 2) | Evidências de testes | `/docs/qa/best-practices/5-test-evidence.html` |
-  | Diretrizes de Trabalho do QA (diretriz 4) | Criação/Escrita de Casos de Teste | `/docs/qa/best-practices/2-creating-writing-test-cases.html` |
-  | Diretrizes de Trabalho do QA (diretriz 4) | Técnicas de testes | `/docs/qa/best-practices/10-testing-techniques.html` |
-  | Diretrizes de Trabalho do QA (diretriz 6) | Gestão de bugs e retestes | `/docs/qa/best-practices/7-bug-management-and-retests.html` |
-  | Diretrizes de Trabalho do QA (diretriz 6) | padrão | `/docs/qa/best-practices/7-bug-management-and-retests.html` |
-  | Planejamento de testes | Abordagem shift left | `/docs/qa/best-practices/8-shift-left-approach.html` |
-  | Execução de testes | Planejamento de testes | `/docs/qa/best-practices/3-test-planning.html` |
-  | Execução de testes | Evidência dos testes | `/docs/qa/best-practices/5-test-evidence.html` |
+  | Diretrizes de Trabalho do QA (diretriz 2) | Execução de testes | `/docs/qa/best-practices/4-test-execution/` |
+  | Diretrizes de Trabalho do QA (diretriz 2) | Evidências de testes | `/docs/qa/best-practices/5-test-evidence/` |
+  | Diretrizes de Trabalho do QA (diretriz 4) | Criação/Escrita de Casos de Teste | `/docs/qa/best-practices/2-creating-writing-test-cases/` |
+  | Diretrizes de Trabalho do QA (diretriz 4) | Técnicas de testes | `/docs/qa/best-practices/10-testing-techniques/` |
+  | Diretrizes de Trabalho do QA (diretriz 6) | Gestão de bugs e retestes | `/docs/qa/best-practices/7-bug-management-and-retests/` |
+  | Diretrizes de Trabalho do QA (diretriz 6) | padrão | `/docs/qa/best-practices/7-bug-management-and-retests/` |
+  | Planejamento de testes | Abordagem shift left | `/docs/qa/best-practices/8-shift-left-approach/` |
+  | Execução de testes | Planejamento de testes | `/docs/qa/best-practices/3-test-planning/` |
+  | Execução de testes | Evidência dos testes | `/docs/qa/best-practices/5-test-evidence/` |
 
 - **R17.** Imagens e arquivos são referenciados pelo caminho absoluto a partir da raiz do site,
   e cada referência precisa resolver para um arquivo existente:
@@ -217,25 +219,25 @@ título de nível 1 em cada idioma:
 
 | URL | pt-BR | en | es |
 |---|---|---|---|
-| `/docs/qa/qa-db1-way.html` | Jeito DB1 | DB1 Way | DB1 Way |
-| `/docs/qa/best-practices/qa-work-guidelines.html` | Diretrizes de Trabalho do QA | QA Work Guidelines | Directrices de Trabajo del QA |
-| `/docs/qa/best-practices/1-meetings-and-cerimonies.html` | Reuniões e cerimônias | Meetings and Ceremonies | Reuniones y Ceremonias |
-| `/docs/qa/best-practices/2-creating-writing-test-cases.html` | Criação/escrita de casos de testes: | Creation/Writing of Test Cases: | Creación/Escritura de Casos de Prueba: |
-| `/docs/qa/best-practices/3-test-planning.html` | Planejamento de testes | Test Planning | Planificación de Pruebas |
-| `/docs/qa/best-practices/4-test-execution.html` | Execução de testes | Test Execution | Ejecución de Pruebas |
-| `/docs/qa/best-practices/5-test-evidence.html` | Evidências de testes | Test Evidence | Evidencias de Pruebas |
-| `/docs/qa/best-practices/6-test-results.html` | Resultados dos testes | Test Results | Resultados de pruebas |
-| `/docs/qa/best-practices/7-bug-management-and-retests.html` | Gestão de defeitos (bugs) e retestes | Defect (Bug) Management and Retests | Gestión de Defectos (Bugs) y Retestes |
-| `/docs/qa/best-practices/8-shift-left-approach.html` | Abordagem Shift-Left | Shift-Left Approach | Enfoque Shift-Left |
-| `/docs/qa/best-practices/9-test-heuristics.html` | Heurísticas de Testes | Testing Heuristics | Heurísticas de Pruebas |
-| `/docs/qa/best-practices/10-testing-techniques.html` | Técnicas de testes | Testing Techniques | Técnicas de pruebas |
-| `/docs/qa/career/qa_seniorities.html` | Senioridades para QA | QA Seniority Levels | Niveles de Senioridad para QA |
+| `/docs/qa/qa-db1-way/` | Jeito DB1 | DB1 Way | DB1 Way |
+| `/docs/qa/best-practices/qa-work-guidelines/` | Diretrizes de Trabalho do QA | QA Work Guidelines | Directrices de Trabajo del QA |
+| `/docs/qa/best-practices/1-meetings-and-cerimonies/` | Reuniões e cerimônias | Meetings and Ceremonies | Reuniones y Ceremonias |
+| `/docs/qa/best-practices/2-creating-writing-test-cases/` | Criação/escrita de casos de testes: | Creation/Writing of Test Cases: | Creación/Escritura de Casos de Prueba: |
+| `/docs/qa/best-practices/3-test-planning/` | Planejamento de testes | Test Planning | Planificación de Pruebas |
+| `/docs/qa/best-practices/4-test-execution/` | Execução de testes | Test Execution | Ejecución de Pruebas |
+| `/docs/qa/best-practices/5-test-evidence/` | Evidências de testes | Test Evidence | Evidencias de Pruebas |
+| `/docs/qa/best-practices/6-test-results/` | Resultados dos testes | Test Results | Resultados de pruebas |
+| `/docs/qa/best-practices/7-bug-management-and-retests/` | Gestão de defeitos (bugs) e retestes | Defect (Bug) Management and Retests | Gestión de Defectos (Bugs) y Retestes |
+| `/docs/qa/best-practices/8-shift-left-approach/` | Abordagem Shift-Left | Shift-Left Approach | Enfoque Shift-Left |
+| `/docs/qa/best-practices/9-test-heuristics/` | Heurísticas de Testes | Testing Heuristics | Heurísticas de Pruebas |
+| `/docs/qa/best-practices/10-testing-techniques/` | Técnicas de testes | Testing Techniques | Técnicas de pruebas |
+| `/docs/qa/career/qa_seniorities/` | Senioridades para QA | QA Seniority Levels | Niveles de Senioridad para QA |
 
 Redirecionamento da disciplina:
 
 | URL antiga | Destino |
 |---|---|
-| `/es/docs/qa/best-practices/qa-work-guideline.html` | `/es/docs/qa/best-practices/qa-work-guidelines.html` |
+| `/es/docs/qa/best-practices/qa-work-guideline.html` | `/es/docs/qa/best-practices/qa-work-guidelines/` |
 
 Arquivos estáticos usados pela disciplina: `/img/docs/test-tradeoff.png`, `/img/docs/bug.png` e
 `/img/docs/shift-left-approach.png`.
@@ -248,7 +250,8 @@ Arquivos estáticos usados pela disciplina: `/img/docs/test-tradeoff.png`, `/img
   só é publicada com o build verde. Links externos das páginas não são verificados pelo build.
 - Chaves sem escape (R19) não quebram o build: a conferência de R15 é visual.
 - Antes do corte da migração, a comparação lado a lado com o site publicado confere, nos três
-  idiomas: as 13 URLs `.html`, a estrutura e os rótulos de R7, o estado recolhido das
+  idiomas: as 13 URLs `/<caminho>/` e o redirecionamento das `.html` legadas, a estrutura e os
+  rótulos de R7, o estado recolhido das
   subcategorias (R8), os itens do menu espanhol levando às páginas reais (R10), o
   redirecionamento de R6, as três referências de R17, os links internos de R16 e as listas de
   caracteres de R15.

@@ -58,7 +58,7 @@ function Hero(): ReactNode {
     <header className={styles.hero}>
       <div className={styles.heroInner}>
         <Heading as="h1" className={styles.name}>
-          DB1 Itênex
+          DB1 ITÊNEX
         </Heading>
         <p className={styles.text}>
           <Translate id="home.hero.text">Guia de engenharia</Translate>

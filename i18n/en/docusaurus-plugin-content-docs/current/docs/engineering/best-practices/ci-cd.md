@@ -30,13 +30,13 @@ Altough CI/CD concepts are not hard to understand, there are some best practices
 
 There are several tools to implement CI/CD, and choosing the best one depends on the specific needs of the project and the development team. Some of the most popular tools for CI/CD are:
 
-1. <a href="https://azure.microsoft.com/pt-br/products/devops/pipelines" target="_blank" rel="noreferrer">Azure DevOps Pipeline</a> : A proprietary solution from Microsoft;
-2. <a href="https://www.jenkins.io" target="_blank" rel="noreferrer">Jenkins</a> : An open source automation tool that is highly configurable and customizable.
-3. <a href="https://about.gitlab.com" target="_blank" rel="noreferrer">GitLab</a> ;
-4. <a href="https://circleci.com" target="_blank" rel="noreferrer">CircleCI</a> ;
-5. <a href="https://www.travis-ci.com" target="_blank" rel="noreferrer">Travis CI</a> ;
-6. <a href="https://www.atlassian.com/br/software/bamboo" target="_blank" rel="noreferrer">Bamboo</a> : A proprietary solution from Atlassian;
-7. <a href="https://www.jetbrains.com/teamcity/" target="_blank" rel="noreferrer">TeamCity</a> : A proprietary solution from Jetbrains.
+1. <a href="https://azure.microsoft.com/pt-br/products/devops/pipelines" target="_blank" rel="noreferrer">Azure DevOps Pipeline</a>: A proprietary solution from Microsoft;
+2. <a href="https://www.jenkins.io" target="_blank" rel="noreferrer">Jenkins</a>: An open source automation tool that is highly configurable and customizable.
+3. <a href="https://about.gitlab.com" target="_blank" rel="noreferrer">GitLab</a>;
+4. <a href="https://circleci.com" target="_blank" rel="noreferrer">CircleCI</a>;
+5. <a href="https://www.travis-ci.com" target="_blank" rel="noreferrer">Travis CI</a>;
+6. <a href="https://www.atlassian.com/br/software/bamboo" target="_blank" rel="noreferrer">Bamboo</a>: A proprietary solution from Atlassian;
+7. <a href="https://www.jetbrains.com/teamcity/" target="_blank" rel="noreferrer">TeamCity</a>: A proprietary solution from Jetbrains.
 
 As stated earlier, building an effective CI/CD pipeline is as much about the team and organizational culture as it is about the processes and tools you use. They rely on breaking down traditional silos between developers, testers, and ops and encourage collaboration across teams.
 

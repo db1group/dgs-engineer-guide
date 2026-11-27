@@ -79,6 +79,7 @@ Extraídas de `2123105-engineering-guide-docusaurus.md`:
 | D20 | Apenas os arquivos `.html` são publicados; a URL sem extensão exibida após navegação interna fica sem cópia no S3 e retorna 404 ao recarregar, comportamento aceito. | Gap g7 | Convenção em `AGENTS.md` |
 | D21 | `technical-agreements.md` fica publicado com `unlisted: true` nos três idiomas: fora do menu e acessível pela URL. | Gap g8 | Domínio `guia-de-engenharia` |
 | D22 | "Testes automatizados" e "Uso de atributos data-testid" vão para uma subpasta que forma a categoria aninhada, com `slug` que preserva as URLs `.html` atuais nos três idiomas. | Gap g9 | Domínio `guia-de-engenharia` + `technical-skill` `autoria-de-paginas-multilingues` |
+| D23 | Substitui o `trailingSlash: false` de D3 e a D20: `trailingSlash: true` publica cada página em `/<caminho>/` (`<caminho>/index.html`), e o plugin local `client-redirects-html` (oficial com `fromExtensions: ['html']`) grava `<caminho>.html` redirecionando para ela. Motivo: o router do Docusaurus gera URLs sem `.html` após a hidratação (navegação, seletor de idioma), e elas retornavam 404 no S3. | Revisão do PR + decisão humana | Domínio `portal-do-guia` + `technical-skill` `autoria-de-paginas-multilingues` + `AGENTS.md` |
 
 ## Formas de documentação a manter
 

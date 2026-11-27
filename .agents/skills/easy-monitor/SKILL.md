@@ -39,10 +39,10 @@ páginas:
 O domínio é dono das 4 páginas nos três idiomas (pt-BR, `en`, `es`), da ordem e dos rótulos das
 páginas dentro da categoria Easy Monitor do menu, das URLs dessas páginas, das imagens em
 `/img/components/easy-monitor/` e dos 4 redirecionamentos da antiga pasta duplicada
-`easy-monitor-en`. A moldura (cabeçalho, rodapé, seletor de idioma, busca, formato `.html` das
-URLs, mecanismo de redirecionamento, profundidade do sumário, publicação, textos e destinos da
-página inicial, posição, rótulo e estado expandido da categoria de topo Easy Monitor) pertence
-ao portal.
+`easy-monitor-en`. A moldura (cabeçalho, rodapé, seletor de idioma, busca, formato das URLs
+(`/<caminho>/`), mecanismo de redirecionamento, profundidade do sumário, publicação, textos e
+destinos da página inicial, posição, rótulo e estado expandido da categoria de topo Easy
+Monitor) pertence ao portal.
 
 O resumo do que cada página orienta — distribuições, comandos, caminho do `docker-compose.yml`,
 componentes da stack, portas, credenciais, repositórios, linguagens, imagens e títulos — e as
@@ -54,9 +54,10 @@ diferenças entre os idiomas estão em [conteúdo normativo das páginas](refere
 
 - **R1.** O acelerador tem 4 páginas, cada uma publicada em pt-BR, `en` e `es` no mesmo caminho
   relativo `easy-monitor/<página>`. As URLs são contrato e seguem o padrão
-  `/dgs-components/easy-monitor/<página>.html` em pt-BR,
-  `/en/dgs-components/easy-monitor/<página>.html` e `/es/dgs-components/easy-monitor/<página>.html`
-  (inventário em "Entidades e dados").
+  `/dgs-components/easy-monitor/<página>/` em pt-BR,
+  `/en/dgs-components/easy-monitor/<página>/` e `/es/dgs-components/easy-monitor/<página>/`
+  (inventário em "Entidades e dados"). A URL legada `<página>.html` de cada idioma continua
+  respondendo por redirecionamento para a canônica.
 - **R2.** Toda página existe primeiro em pt-BR; as versões `en` e `es` são traduções no mesmo
   caminho, com o mesmo nome de arquivo. Uma página que aparece em pt-BR em `/en/` ou `/es/` está
   com a tradução ausente ou órfã, o que é defeito a corrigir.
@@ -68,9 +69,9 @@ diferenças entre os idiomas estão em [conteúdo normativo das páginas](refere
   publicado pela plataforma anterior — cópias exatas das 4 páginas `en`, fora de qualquer menu,
   em `/dgs-components/easy-monitor-en/<página>.html` — não é migrada.
 - **R5.** As 4 URLs da pasta duplicada continuam respondendo e redirecionam para a página
-  correspondente em inglês (tabela em "Entidades e dados"). Toda outra URL `.html` do
-  acelerador que mude de caminho ou deixe de existir também recebe redirecionamento para a URL
-  nova, no mesmo idioma.
+  correspondente em inglês (tabela em "Entidades e dados"). Toda outra URL do acelerador que
+  mude de caminho ou deixe de existir também recebe redirecionamento da URL legada `.html` para
+  a URL nova `/<caminho>/`, no mesmo idioma.
 
 ### Menu do acelerador
 
@@ -93,7 +94,7 @@ diferenças entre os idiomas estão em [conteúdo normativo das páginas](refere
   do Easy Docs).
 - **R9.** O acelerador é alcançado pelo menu da seção Aceleradores, pela busca e pela página
   inicial: o botão secundário do hero e o card Easy Monitor levam a
-  `/dgs-components/easy-monitor/introduction.html` no idioma corrente. Por isso a página
+  `/dgs-components/easy-monitor/introduction/` no idioma corrente. Por isso a página
   `introduction` não pode mudar de URL nem sair do site sem que o portal mude os destinos da
   página inicial; o build falha se ela não existir em algum idioma. Nenhuma página do guia ou
   de outro acelerador aponta para o Easy Monitor.
@@ -157,7 +158,7 @@ diferenças entre os idiomas estão em [conteúdo normativo das páginas](refere
    seguindo para o Easy Docs.
 3. Trocar de idioma leva à mesma página no idioma escolhido.
 4. Quem acessa uma URL antiga `/dgs-components/easy-monitor-en/<página>.html` é redirecionado
-   para `/en/dgs-components/easy-monitor/<página>.html`.
+   para `/en/dgs-components/easy-monitor/<página>/`.
 
 ### Jornada que as páginas orientam (subir a stack de observabilidade)
 
@@ -197,22 +198,22 @@ título de nível 1 em cada idioma:
 
 | URL | pt-BR | en | es |
 |---|---|---|---|
-| `/dgs-components/easy-monitor/introduction.html` | Easy monitor | Easy Monitor | Easy Monitor |
-| `/dgs-components/easy-monitor/getting-started.html` | Começando | Getting Started | Primeros pasos |
-| `/dgs-components/easy-monitor/otel-install.html` | Instalando o Open Telemetry | Installing OpenTelemetry | Instalando OpenTelemetry |
-| `/dgs-components/easy-monitor/app-instrumentation.html` | Instrumentação das aplicações | Application Instrumentation | Instrumentación de aplicaciones |
+| `/dgs-components/easy-monitor/introduction/` | Easy monitor | Easy Monitor | Easy Monitor |
+| `/dgs-components/easy-monitor/getting-started/` | Começando | Getting Started | Primeros pasos |
+| `/dgs-components/easy-monitor/otel-install/` | Instalando o Open Telemetry | Installing OpenTelemetry | Instalando OpenTelemetry |
+| `/dgs-components/easy-monitor/app-instrumentation/` | Instrumentação das aplicações | Application Instrumentation | Instrumentación de aplicaciones |
 
 Redirecionamentos do domínio (origem publicada → destino):
 
 | Origem | Destino |
 |---|---|
-| `/dgs-components/easy-monitor-en/introduction.html` | `/en/dgs-components/easy-monitor/introduction.html` |
-| `/dgs-components/easy-monitor-en/getting-started.html` | `/en/dgs-components/easy-monitor/getting-started.html` |
-| `/dgs-components/easy-monitor-en/otel-install.html` | `/en/dgs-components/easy-monitor/otel-install.html` |
-| `/dgs-components/easy-monitor-en/app-instrumentation.html` | `/en/dgs-components/easy-monitor/app-instrumentation.html` |
+| `/dgs-components/easy-monitor-en/introduction.html` | `/en/dgs-components/easy-monitor/introduction/` |
+| `/dgs-components/easy-monitor-en/getting-started.html` | `/en/dgs-components/easy-monitor/getting-started/` |
+| `/dgs-components/easy-monitor-en/otel-install.html` | `/en/dgs-components/easy-monitor/otel-install/` |
+| `/dgs-components/easy-monitor-en/app-instrumentation.html` | `/en/dgs-components/easy-monitor/app-instrumentation/` |
 
 O destino muda de idioma, por isso é a URL absoluta publicada,
-`https://engineerguide.db1.com.br/en/dgs-components/easy-monitor/<página>.html`. Cada origem
+`https://engineerguide.db1.com.br/en/dgs-components/easy-monitor/<página>/`. Cada origem
 precisa responder como o arquivo `<origem>.html` no S3 sem CloudFront.
 
 Links e endereços externos publicados (iguais nos três idiomas):
@@ -233,7 +234,8 @@ Links e endereços externos publicados (iguais nos três idiomas):
   e destino de redirecionamento inexistente; o acelerador só é publicado com o build verde.
   Links externos, inclusive `localhost` e Azure DevOps, não são verificados.
 - Antes do corte da migração, a comparação lado a lado com o site publicado confere, nos três
-  idiomas: as 4 URLs `.html`, a ordem e os rótulos de R6, os links anterior/próxima de R8, as 6
+  idiomas: as 4 URLs `/<caminho>/` e o redirecionamento das `.html` legadas, a ordem e os
+  rótulos de R6, os links anterior/próxima de R8, as 6
   imagens nos passos (R14), os blocos de comando (R13), a quebra de linha de R17, os links
   externos, as chamadas da página inicial para a Introdução, o sumário com o título de nível 4
   de R12 e as 4 URLs de `easy-monitor-en` levando às páginas em inglês.
