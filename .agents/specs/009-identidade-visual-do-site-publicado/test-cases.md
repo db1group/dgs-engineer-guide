@@ -32,19 +32,24 @@ comparação visual e artefatos de spec reescritos) e a skill técnica
 2. No DevTools, inspecione o estilo calculado de `body` e de um elemento de código inline da
    página.
 
-**Esperado:** `body` usa `"Inter", ui-sans-serif, system-ui, sans-serif` seguido dos emojis; o
-código usa `ui-monospace, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace`;
-o painel de fontes renderizadas do DevTools mostra Inter no texto.
+**Esperado:** o `font-family` calculado de `body` começa com `"Artlab"` e é
+`"Artlab", "Helvetica Neue", Arial, system-ui, sans-serif`; o código usa
+`ui-monospace, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace`; o painel de
+fontes renderizadas do DevTools mostra Artlab no texto.
 
-### TC-2 (obrigatório) — Fonte Inter servida pelo próprio site com hash
+### TC-2 (obrigatório) — Fonte Artlab servida pelo próprio site
 
-1. Rode `yarn build` e liste `build/assets/fonts/`.
+1. Rode `yarn build` e liste `build/assets/fonts/` e `build/fonts/artlab/`.
 2. No site local, abra `/`, clique em "O Guia" e abra a aba Rede do DevTools filtrada por
    fontes; recarregue a página.
+3. Abra `/fonts/artlab/Artlab-Regular.ttf` no site local.
 
-**Esperado:** `build/assets/fonts/` contém os arquivos `inter-roman-latin`,
-`inter-roman-latin-ext`, `inter-italic-latin` e `inter-italic-latin-ext` com hash de conteúdo no
-nome; os `woff2` de Inter são baixados da origem do site local, sem requisição a servidor externo.
+**Esperado:** `build/assets/fonts/` contém as seis cópias `Artlab-Light-<hash>.ttf`,
+`Artlab-Regular-<hash>.ttf`, `Artlab-Italic-<hash>.ttf`, `Artlab-Medium-<hash>.ttf`,
+`Artlab-SemiBold-<hash>.ttf` e `Artlab-Bold-<hash>.ttf`; `build/fonts/artlab/` contém os seis
+originais `Artlab-<Peso>.ttf`. A aba Rede mostra as fontes `/assets/fonts/Artlab-*-<hash>.ttf`
+baixadas da origem do site local, sem requisição a servidor de fontes externo;
+`/fonts/artlab/Artlab-Regular.ttf` responde 200.
 
 ### TC-3 (obrigatório) — Dimensões do layout em 1440px
 
@@ -340,7 +345,7 @@ um ano e não há CloudFront para invalidar.
 1. Abra `.agents/skills/portal-do-guia/SKILL.md`, seção "P7. Tema visual".
 
 **Esperado:** P7 define como critério de aceite o visual completo do site publicado em modo claro
-e escuro (navbar, menu lateral, sumário, tipografia Inter, layout, avisos, blocos de código,
+e escuro (navbar, menu lateral, sumário, tipografia Artlab, layout, avisos, blocos de código,
 busca, footer e página inicial) apontando os valores de `research.md`; o nome do hero tem só o
 gradiente, sem fundo desfocado; o footer da P5 tem o estilo de rodapé do tema do legado.
 

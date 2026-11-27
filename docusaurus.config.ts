@@ -97,6 +97,21 @@ const config: Config = {
   organizationName: 'db1group',
   projectName: 'dgs-engineer-guide',
 
+  headTags: [
+    {
+      tagName: 'link',
+      attributes: {rel: 'icon', type: 'image/png', href: '/img/favicon-192.png', sizes: '192x192'},
+    },
+    {
+      tagName: 'link',
+      attributes: {rel: 'apple-touch-icon', href: '/img/apple-touch-icon.png'},
+    },
+    {
+      tagName: 'meta',
+      attributes: {name: 'theme-color', content: '#0f1629'},
+    },
+  ],
+
   onBrokenLinks: 'throw',
   markdown: {
     hooks: {
@@ -220,6 +235,7 @@ const config: Config = {
         {
           href: 'https://github.com/db1group',
           position: 'right',
+          className: 'header-github-link',
           'aria-label': 'GitHub',
         },
       ],

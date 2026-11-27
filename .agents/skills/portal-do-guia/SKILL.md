@@ -41,10 +41,19 @@ As dependências técnicas que precisam estar prontas antes de implementar o dom
 - Descrição do site: `Guia de engenharia da DB1 - Em busca da excelência técnica`, igual nos
   três idiomas.
 - URL de produção: `https://engineerguide.db1.com.br`, com o site servido na raiz (`/`).
-- Favicon: `/img/favicon.ico`. Logo da navbar: `/img/style/logo.png`, ao lado do título.
-- Os arquivos de identidade são os do site publicado (`img/favicon.ico`,
-  `img/style/logo.png`), servidos nos mesmos caminhos. Imagens, ícones e social card de
-  exemplo do scaffold não são publicados.
+- Favicon: `/img/favicon-32.png` (com `/img/favicon.ico` e `/img/favicon-192.png` preservados).
+- Logo da navbar, ao lado do título: `/img/style/logo.png` no modo claro e
+  `/img/style/logo-dark.png` no modo escuro.
+- O `<head>` de toda página declara também o ícone `/img/favicon-192.png` (192x192), o
+  `apple-touch-icon` `/img/apple-touch-icon.png` e a meta `theme-color` `#0f1629`.
+- Os ícones são os do site publicado (`img/favicon.ico`, `img/favicon-32.png`,
+  `img/favicon-192.png`, `img/apple-touch-icon.png`), servidos nos mesmos caminhos.
+  `img/favicon.ico` é publicado mesmo sem ser declarado no `<head>`, porque navegadores e links
+  externos o pedem diretamente. Imagens, ícones e social card de exemplo do scaffold não são
+  publicados.
+- O logo é publicado apenas em PNG, por decisão da DB1. Os SVGs do site publicado
+  (`/img/style/logo-itenex-positivo.svg` e `/img/style/logo-itenex-negativo.svg`) não fazem
+  parte do site e respondem 404; não os traga para `static/`.
 
 ### P2. Idiomas e esquema de URL
 
@@ -100,7 +109,10 @@ A navbar contém:
 3. campo de busca (P8);
 4. seletor de idioma (P2);
 5. alternador de modo claro/escuro;
-6. link do GitHub para `https://github.com/db1group`, aberto em nova aba.
+6. link do GitHub para `https://github.com/db1group`, aberto em nova aba, exibido como ícone do
+   GitHub (classe `header-github-link`, desenhada em `src/css/custom.css`) com `aria-label`
+   `GitHub`. O item de link sem `label` não tem conteúdo próprio e fica invisível sem esse
+   ícone.
 
 ### P5. Footer
 
@@ -153,13 +165,14 @@ Destinos, sempre no idioma corrente (com o prefixo `/en/` ou `/es/` quando aplic
 Por decisão de atualização da identidade visual, a paleta abaixo substitui as cores do site
 publicado. As demais características visuais são preservadas em modo claro e
 escuro. O modo inicial segue a preferência do sistema do visitante. O tema inclui navbar, menu
-lateral, sumário, tipografia Inter, layout, avisos, blocos de código, busca, footer e página
+lateral, sumário, tipografia Artlab, layout, avisos, blocos de código, busca, footer e página
 inicial. Os valores de cores, fontes, dimensões, espaçamentos e estados estão em
 [`research.md`](../../specs/009-identidade-visual-do-site-publicado/research.md).
 
 | Grupo | Regra |
 |---|---|
 | Paleta | Azul Noite `#0F1629`, Vermelho Itênex `#E81E3F`, Lavanda `#BBC1D2`, Névoa `#E4E4EB` e Papel `#F8F8F8`, centralizados em `src/css/custom.css`. Claro: fundo Papel, textos Azul Noite e superfícies Névoa. Escuro: fundo Azul Noite, textos Papel e detalhes Lavanda. Marca, links e estados ativos usam derivados do Vermelho Itênex para contraste; cores semânticas de sucesso e aviso são preservadas. |
+| Tipografia | Fonte base Artlab (`"Artlab", "Helvetica Neue", Arial, system-ui, sans-serif`), a do site publicado, nos pesos 300, 400 (normal e itálico), 500, 600 e 700. Os arquivos ficam em `static/fonts/artlab/` e são declarados em `@font-face` por `/fonts/artlab/Artlab-<Peso>.ttf`; o build gera cópias com hash em `/assets/fonts/`, que o CSS carrega, e publica também os originais em `/fonts/artlab/`, as URLs do site publicado. Os blocos de código usam a pilha monoespaçada do sistema. |
 | Botões do hero | Botão de marca: borda transparente, texto Papel no claro e Azul Noite no escuro, fundo na cor de fundo sólido; hover na cor de hover; ativo na cor de texto/links. |
 | Nome do hero | Texto com gradiente de 120° de Vermelho Itênex (a 30%) para Lavanda, cor do texto transparente, sem fundo decorativo desfocado. |
 | Avisos (admonitions) | Dica, alerta e perigo sem borda lateral ou ícone, com fundos suaves de marca, amarelo e vermelho e texto na cor principal. |
@@ -263,7 +276,7 @@ O site novo roda em paralelo ao publicado e só o substitui após comparação m
 
 - links internos e links de imagem de todas as páginas;
 - o PDF `/assets/ebooks/GEP_2021_EBOOK_ARQUITETURA.pdf`;
-- favicon e logo;
+- favicon, logo e fonte Artlab;
 - página inicial com hero e cards nos três idiomas;
 - fórmulas da página Jeito DB1 de DevOps renderizadas;
 - busca em cada idioma, separadamente;
@@ -285,8 +298,9 @@ assets com hash.
 | Seção guia | `/docs/<caminho>/`, `/en/docs/<caminho>/`, `/es/docs/<caminho>/` |
 | Seção aceleradores | `/dgs-components/<caminho>/` e equivalentes em `/en/` e `/es/` |
 | URL legada | `<URL canônica sem a barra final>.html`, redireciona para a URL canônica |
-| Favicon | `/img/favicon.ico` |
-| Logo | `/img/style/logo.png` |
+| Favicon | `/img/favicon-32.png` (configurado); `/img/favicon.ico`, `/img/favicon-192.png` e `/img/apple-touch-icon.png` também publicados |
+| Logo | `/img/style/logo.png` (claro) e `/img/style/logo-dark.png` (escuro) |
+| Fonte | `/fonts/artlab/Artlab-<Peso>.ttf` (Light, Regular, Italic, Medium, SemiBold, Bold) |
 | E-book publicado | `/assets/ebooks/GEP_2021_EBOOK_ARQUITETURA.pdf` |
 | Bucket | `s3://engineerguide.db1.com.br` (`us-east-1`) |
 

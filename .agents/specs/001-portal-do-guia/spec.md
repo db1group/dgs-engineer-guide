@@ -99,7 +99,7 @@ Esta unidade entrega todo o delta entre o scaffold e o portal descrito na skill.
   rótulos em `i18n/<locale>/docusaurus-plugin-content-docs/current.json` de `en` e `es`.
 - Configuração `i18n`: `defaultLocale: 'pt-BR'`, `locales: ['pt-BR', 'en', 'es']` e
   `localeConfigs` com os rótulos `Português`, `English` e `Español`.
-- `themeConfig`: navbar (logo `img/style/logo.png`, título, item externo do Radar, busca,
+- `themeConfig`: navbar (logo `img/style/logo.png` e `srcDark` `img/style/logo-dark.png`, título, item externo do Radar, busca,
   `localeDropdown`, GitHub), footer com copyright por idioma,
   `tableOfContents.maxHeadingLevel: 6`, `colorMode.respectPrefersColorScheme: true`.
 - Traduções de interface em `i18n/en/` e `i18n/es/` (`docusaurus-theme-classic/navbar.json` e
@@ -116,7 +116,9 @@ Esta unidade entrega todo o delta entre o scaffold e o portal descrito na skill.
 - Plugin `@docusaurus/plugin-client-redirects` 3.10.2 envolvido pelo plugin local
   `client-redirects-html`, cujo `postBuild` grava cada redirecionamento em `<from>.html` e
   acrescenta `.html` aos destinos relativos; a lista de entradas nasce vazia.
-- Assets de identidade `static/img/favicon.ico` e `static/img/style/logo.png` do site publicado.
+- Assets de identidade `static/img/favicon.ico`, `favicon-32.png`, `favicon-192.png`,
+  `apple-touch-icon.png` do site publicado, `static/img/style/logo.png` e `logo-dark.png`, e a
+  fonte Artlab em `static/fonts/artlab/`.
 - Remoção do conteúdo de exemplo do scaffold listado em "Estado atual do código".
 - `package.json` (`packageManager: "yarn@4.5.3"`, `engines.node: ">=20"`, dependências dos
   plugins), `.yarnrc.yml`, `yarn.lock`, `.nvmrc` e `.node-version` com Node 20; remoção do
@@ -197,7 +199,8 @@ Esta unidade entrega todo o delta entre o scaffold e o portal descrito na skill.
 **História 4 — Identidade e tema:**
 
 - Dado qualquer idioma, quando a página carrega, então a aba mostra `Engineering Guide` com o
-  favicon `/img/favicon.ico` do site publicado, e a navbar mostra o logo `/img/style/logo.png`
+  favicon `/img/favicon-32.png` do site publicado, e a navbar mostra o logo `/img/style/logo.png`
+  (`/img/style/logo-dark.png` no modo escuro)
   com o título, ambos levando à página inicial do idioma corrente.
 - Dada a navbar, quando exibida, então tem à direita, nesta ordem, `Radar de tecnologia`
   (`Technology Radar`, `Radar de Tecnología`) para `https://techradar.db1.com.br/` em nova aba,

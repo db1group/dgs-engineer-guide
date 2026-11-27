@@ -197,8 +197,10 @@ corrente.
 4. Abra `<site>/en/docs/engineering/db1-way` e clique no título `Engineering Guide` da navbar;
    repita em `/es/`.
 
-**Esperado:** a aba mostra `Engineering Guide` com o favicon `/img/favicon.ico` do site
-publicado; a navbar exibe o logo `/img/style/logo.png` com o título; o logo e o título levam à
+**Esperado:** a aba mostra `Engineering Guide` com o favicon `/img/favicon-32.png` do site
+publicado; o `<head>` declara também `/img/favicon-192.png`, `/img/apple-touch-icon.png` e a meta
+`theme-color` `#0f1629`; `/img/favicon.ico` responde 200; a navbar exibe o logo
+`/img/style/logo.png` (`/img/style/logo-dark.png` no modo escuro) com o título; o logo e o título levam à
 página inicial do idioma corrente (`/`, `/en/`, `/es/`).
 
 ### TC-19 (obrigatório) — Itens da navbar à direita, em ordem

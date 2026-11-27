@@ -6,13 +6,9 @@ Docusaurus 3.10.2 com `theme-classic` e Infima 0.2.0-alpha.45, conforme `AGENTS.
 parte do portal entregue pela spec 001 e altera ou cria:
 
 ```text
+static/fonts/artlab/              # Artlab-{Light,Regular,Italic,Medium,SemiBold,Bold}.ttf
 src/
-  css/custom.css                  # tokens --ifm-* e regras de layout do site publicado
-  css/fonts/
-    inter-roman-latin.woff2
-    inter-roman-latin-ext.woff2
-    inter-italic-latin.woff2
-    inter-italic-latin-ext.woff2
+  css/custom.css                  # tokens --ifm-*, @font-face da Artlab e regras de layout
   pages/index.module.css          # hero, botões e cards
 docusaurus.config.ts              # themeConfig.prism com os dois temas de realce
 .github/workflows/prod-deploy-app.yaml
@@ -35,8 +31,10 @@ Uma linha por veredito; contexto, alternativas, evidências e todos os valores v
 
 - **Ponto de partida**: edita `custom.css`, `index.module.css` e `docusaurus.config.ts`
   entregues pela spec 001, sem recriar página inicial, navbar ou `TOC`.
-- **Fonte**: Inter variável (latin e latin-ext, normal e itálico) em `src/css/fonts/`, declarada
-  por `@font-face` em `custom.css` e emitida com hash em `assets/fonts/`.
+- **Fonte**: Artlab em seis arquivos TrueType (Light, Regular, Italic, Medium, SemiBold e Bold)
+  em `static/fonts/artlab/`, declarada por `@font-face` em `custom.css` com URL absoluta
+  `/fonts/artlab/...`; o CSS compilado carrega as cópias com hash emitidas em `assets/fonts/`, e
+  os originais continuam publicados em `/fonts/artlab/`, as URLs do site publicado.
 - **Tokens**: `:root` e `[data-theme='dark']` mapeiam paleta neutra, escalas de cor, fontes,
   navbar de 64px e menu de 272px para variáveis `--ifm-*`; o restante usa `ThemeClassNames`,
   classes do Infima e prefixos de CSS Module.
@@ -85,9 +83,9 @@ e "Valores do site publicado"); `ui/` dispensado para não duplicar essas tabela
 ## Estratégia de testes
 
 - **Build e tipos** — `yarn build` (falha com link quebrado ou MDX inválido; confere que as
-  fontes saem em `build/assets/fonts/` com hash) e `yarn typecheck` (temas Prism tipados como
-  `PrismTheme`) nas tarefas que alteram `custom.css`, `index.module.css` e
-  `docusaurus.config.ts`.
+  fontes saem com hash em `build/assets/fonts/` e com o nome original em `build/fonts/artlab/`)
+  e `yarn typecheck` (temas Prism tipados como `PrismTheme`) nas tarefas que alteram
+  `custom.css`, `index.module.css` e `docusaurus.config.ts`.
 - **Comparação visual manual** — `yarn serve` lado a lado com o site publicado nas larguras 375,
   768, 1280 e 1440px, em modo claro e escuro, em `/`, `/en/`, `/es/`, Jeito DB1 de Engenharia,
   Começando do Golden Path (aviso de perigo), Labs do Easy Connect (aviso) e uma página com código;
@@ -103,7 +101,7 @@ e "Valores do site publicado"); `ui/` dispensado para não duplicar essas tabela
 ## Impacto na documentação autoritativa
 
 - **Skill `portal-do-guia`, P7** — passa de cinco grupos de estilo ao visual completo do site
-  publicado em modo claro e escuro (navbar, menu lateral, sumário, tipografia Inter, layout,
+  publicado em modo claro e escuro (navbar, menu lateral, sumário, tipografia Artlab, layout,
   avisos, blocos de código, busca, footer e página inicial), apontando os valores de
   [`research.md`](./research.md). O grupo "Nome do hero" fica só com o gradiente do texto: o fundo
   decorativo desfocado sai, porque o site publicado não o exibe. O footer da P5 recebe o estilo de

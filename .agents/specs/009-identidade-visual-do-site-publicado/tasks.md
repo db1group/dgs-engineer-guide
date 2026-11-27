@@ -19,7 +19,7 @@ legado) estão em [`research.md`](./research.md). Ao fim das tarefas T1 a T5,
   - Fonte autoritativa: `.agents/skills/portal-do-guia/SKILL.md`.
   - Seções afetadas e delta:
     - **P7. Tema visual** — passa a exigir o visual completo do site publicado em modo claro e
-      escuro (navbar, menu lateral, sumário, tipografia Inter, layout, avisos, blocos de código,
+      escuro (navbar, menu lateral, sumário, tipografia Artlab, layout, avisos, blocos de código,
       busca, footer e página inicial), com os valores de `research.md` desta unidade; o nome do
       hero fica só com o gradiente, sem fundo decorativo desfocado; o footer da P5 recebe o
       estilo de rodapé do tema do legado.
@@ -70,12 +70,15 @@ legado) estão em [`research.md`](./research.md). Ao fim das tarefas T1 a T5,
     teste), com os termos de substituição e as decisões e critérios inalterados.
   - Verificação: TC-34 nesses arquivos e TC-27 sobre `AGENTS.md` e `.agents` inteiros.
 
-- [x] **T6. Fonte Inter e tokens de cor, tipografia e dimensões**
+- [x] **T6. Fonte Artlab e tokens de cor, tipografia e dimensões**
   - Depende de: T1
   - Pré-condição: tarefas da spec 001 executadas (tema P7, navbar, footer, sidebars, busca,
     seletor de idioma, página inicial e `TOC` montados sobre Yarn 4.5.3 e Node 20).
-  - Arquivos Inter variável (latin e latin-ext, normal e itálico) em `src/css/fonts/`,
-    declarados em `src/css/custom.css` e emitidos com hash em `build/assets/fonts/`.
+  - Seis arquivos TrueType da Artlab (Light 300, Regular 400, Italic 400 itálico, Medium 500,
+    SemiBold 600 e Bold 700) em `static/fonts/artlab/`, declarados por `@font-face` com URL
+    absoluta `/fonts/artlab/Artlab-<Peso>.ttf` em `src/css/custom.css`; o build emite as cópias
+    com hash em `build/assets/fonts/`, carregadas pelo CSS compilado, e publica os originais em
+    `build/fonts/artlab/`.
   - Variáveis `--ifm-*` em `:root` e `[data-theme='dark']`: paleta neutra, escalas de cor,
     pilhas de fonte do texto e do código, navbar de 64px e menu lateral de 272px.
   - Verificação: `yarn build`, `yarn typecheck`; TC-1, TC-2, TC-5, TC-6, TC-25 e TC-26.

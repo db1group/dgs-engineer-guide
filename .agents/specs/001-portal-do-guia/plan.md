@@ -31,7 +31,8 @@ i18n/{en,es}/
   docusaurus-plugin-content-docs/current/docs/engineering/db1-way.md            # provisória
   docusaurus-plugin-content-docs/current/dgs-components/easy-monitor/introduction.md
   docusaurus-plugin-content-docs/current/dgs-components/easy-docs/introduction.md
-static/img/favicon.ico, static/img/style/logo.png
+static/img/favicon.ico, favicon-32.png, favicon-192.png, apple-touch-icon.png, static/img/style/logo.png, logo-dark.png
+static/fonts/artlab/Artlab-*.ttf
 .github/workflows/prod-deploy-app.yaml
 package.json, yarn.lock, .yarnrc.yml, .nvmrc, .node-version, README.md
 ```

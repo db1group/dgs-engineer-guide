@@ -22,29 +22,46 @@ técnicas"); `src/` atual contém só `components/HomepageFeatures`, `css/custom
 
 **Consequências:** a execução começa depois das tarefas T1–T10 da spec 001.
 
-### Fonte Inter servida pelo site
+### Fonte Artlab servida pelo site
 
 **Alternativas:**
 
-- **Arquivos `woff2` em `src/css/fonts/`, declarados por `@font-face` em `custom.css`** — passam
-  pelo webpack e saem com hash de conteúdo.
-- **Arquivos em `static/fonts/`** — nome estável; caem na passada `no-cache` da publicação.
-- **Google Fonts** — servidor externo; viola o critério "baixados do próprio site".
+- **Arquivos em `static/fonts/artlab/`, referenciados por URL absoluta no `@font-face`** — o
+  webpack resolve o `url()` contra `static/` e emite cópias com hash em `assets/fonts/`; os
+  originais de `static/` também são publicados, mantendo as URLs do site publicado.
+- **Arquivos ao lado do CSS, referenciados por URL relativa** — saem só com hash em
+  `assets/fonts/`; as URLs `/fonts/artlab/*.ttf` que o site publicado serve deixariam de responder.
+- **Servidor de fontes externo** — viola o critério "baixados do próprio site".
 
-**Decisão:** quatro arquivos variáveis (peso 100–900) copiados do site publicado para
-`src/css/fonts/`: `inter-roman-latin.woff2`, `inter-roman-latin-ext.woff2`,
-`inter-italic-latin.woff2`, `inter-italic-latin-ext.woff2`, cada um com o `unicode-range` e
-`font-display: swap` do CSS publicado. Os subconjuntos cirílico, grego e vietnamita ficam fora:
-pt-BR, en e es estão em latin e latin-ext.
+**Decisão:** seis arquivos TrueType da família Artlab em `static/fonts/artlab/`, com o nome dos
+arquivos do site publicado, declarados por seis `@font-face` em `custom.css`, todos com
+`font-family: "Artlab"`, `format("truetype")` e `font-display: swap`:
 
-**Evidência:** `node_modules/@docusaurus/utils/lib/webpackUtils.js` emite fontes referenciadas por
-`url()` como `assets/fonts/[name]-[contenthash].[ext]` (com `url-loader` até
-`WEBPACK_URL_LOADER_LIMIT`); `assets/fonts/*` está na passada imutável da publicação (plano 001).
-O CSS publicado declara 14 `@font-face` de Inter (7 subconjuntos × normal/itálico), todos com
-`font-weight: 100 900`. Inter é distribuída sob a SIL Open Font License, que permite
-redistribuição.
+| Arquivo | `font-weight` | `font-style` |
+|---|---|---|
+| `Artlab-Light.ttf` | 300 | `normal` |
+| `Artlab-Regular.ttf` | 400 | `normal` |
+| `Artlab-Italic.ttf` | 400 | `italic` |
+| `Artlab-Medium.ttf` | 500 | `normal` |
+| `Artlab-SemiBold.ttf` | 600 | `normal` |
+| `Artlab-Bold.ttf` | 700 | `normal` |
 
-**Consequências:** a fonte entra no cache imutável; trocar a versão da fonte gera novo hash.
+O `url()` de cada bloco no código-fonte é absoluto (`/fonts/artlab/Artlab-<Peso>.ttf`). No build,
+o Docusaurus resolve esse caminho contra `static/` e o CSS compilado aponta para cópias com hash
+de conteúdo, `/assets/fonts/Artlab-<Peso>-<hash>.ttf` (por exemplo,
+`/assets/fonts/Artlab-Regular-a0a6941384b2cbadc68470f5003807db.ttf`), que são os arquivos baixados
+pelo navegador. Os originais de `static/fonts/artlab/` saem inalterados em `build/fonts/artlab/`
+e continuam respondendo em `/fonts/artlab/Artlab-<Peso>.ttf`, as URLs do site publicado.
+
+**Evidência:** a folha de estilo do tema do legado (`legacy-config/theme/style.css`) declara os
+mesmos seis `@font-face` com `url("/fonts/artlab/Artlab-<Peso>.ttf")` e a pilha
+`"Artlab", "Helvetica Neue", Arial, system-ui, sans-serif`; a saída de `yarn build` contém as seis
+cópias `Artlab-<Peso>-<hash>.ttf` em `build/assets/fonts/`, referenciadas pelo CSS compilado, e os
+seis originais em `build/fonts/artlab/`.
+
+**Consequências:** as cópias com hash entram na passada imutável da publicação
+(`assets/fonts/*`), e trocar a versão de um arquivo gera novo hash; os originais em
+`/fonts/artlab/` caem na passada `no-cache` e só preservam as URLs do site publicado.
 
 ### Tokens do tema em `custom.css`
 
@@ -256,7 +273,7 @@ recebem marca 1, 2 e 3 na ordem do Infima.
 
 | Item | Valor |
 |---|---|
-| Texto | `"Inter", ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji"` |
+| Texto | `"Artlab", "Helvetica Neue", Arial, system-ui, sans-serif` |
 | Código | `ui-monospace, "Menlo", "Monaco", "Consolas", "Liberation Mono", "Courier New", monospace` |
 | `html` | 16px, `line-height: 1.4` |
 | `body` | `line-height: 24px` |

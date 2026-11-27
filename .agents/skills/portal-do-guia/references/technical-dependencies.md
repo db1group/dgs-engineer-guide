@@ -44,8 +44,15 @@ Cada item diz o que é a dependência e o que o domínio perde sem ela.
   legado carregava de `cdn.jsdelivr.net`.
 - **Profundidade global do sumário (`themeConfig.tableOfContents.maxHeadingLevel` em 6)** — sem
   ela o sumário mostra só h2 e h3, divergindo do `outline: deep` do site publicado.
-- **Assets de identidade em `static/img/favicon.ico` e `static/img/style/logo.png`** — sem eles
-  o site exibe o favicon e o logo do scaffold, ou imagem quebrada.
+- **Assets de identidade em `static/img/` (`favicon.ico`, `favicon-32.png`, `favicon-192.png`,
+  `apple-touch-icon.png`), `static/img/style/logo.png` e `logo-dark.png`** — sem eles o site
+  exibe o favicon e o logo do scaffold, ou imagem quebrada, e as URLs de ícone do site publicado
+  respondem 404.
+- **Fonte Artlab em `static/fonts/artlab/` (seis arquivos `.ttf`), declarada por `@font-face` em
+  `src/css/custom.css` com o caminho absoluto `/fonts/artlab/`** — o build resolve esse caminho
+  em `static/` e gera as cópias com hash em `/assets/fonts/` que o CSS carrega; sem os arquivos o
+  build falha ao resolver o `url()` e as URLs `/fonts/artlab/*.ttf` do site publicado respondem
+  404.
 - **Compatibilidade de `future.v4: true` e `@docusaurus/faster` (herdados do scaffold) com o
   plugin de busca** — o plugin de busca é compatível com o Rspack: usa só `getThemePath`,
   `contentLoaded`, `postBuild` e `configureWebpack` (apenas `externals` para `open-ask-ai`), sem

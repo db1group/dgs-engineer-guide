@@ -46,7 +46,7 @@ Ficam de fora:
   clássico do Docusaurus: tipografia do sistema, menu lateral de 300px, navbar de 60px, paleta
   neutra do Infima, avisos de alerta e perigo e blocos de código no estilo padrão
   (`prismThemes.github`/`dracula`).
-- O site publicado usa a fonte Inter servida pelo próprio site, navbar de 64px, menu lateral de
+- O site publicado usa a fonte Artlab servida pelo próprio site, navbar de 64px, menu lateral de
   272px sobre fundo alternativo, largura máxima de layout de 1440px e paleta neutra própria para
   fundo, texto e divisores em modo claro e escuro (valores em "Critérios de aceite").
 - `docs/`, `src/`, `static/`, o `README.md` e `docusaurus.config.ts` não citam o framework do
@@ -74,7 +74,7 @@ navbar, os menus e a página inicial já montados.
   página, área de conteúdo (títulos, parágrafos, links, listas, tabelas, citações, imagens),
   avisos de dica, alerta e perigo, blocos de código, navegação anterior/próxima entre páginas,
   footer e página inicial (hero e cards).
-- Tipografia do site publicado: fonte Inter no texto e pilha monoespaçada nos códigos.
+- Tipografia do site publicado: fonte Artlab no texto e pilha monoespaçada nos códigos.
 - Comportamento responsivo do site publicado: menu lateral recolhido em botão no celular, barra
   local com o sumário em telas estreitas e sumário lateral em telas largas.
 - Campo de busca, seletor de idioma e alternador claro/escuro com o aspecto dos controles
@@ -103,7 +103,8 @@ navbar, os menus e a página inicial já montados.
   tipografia e as dimensões de layout do site publicado em `:root` e `[data-theme='dark']`, e
   regras para navbar, menu lateral, sumário, conteúdo, avisos, blocos de código, paginação de
   documentos e footer.
-- Arquivos da fonte Inter servidos pelo próprio site e declarados no tema.
+- Arquivos da fonte Artlab servidos pelo próprio site nas URLs do site publicado e declarados no
+  tema.
 - Estilos da página inicial em `src/pages/index.module.css` (hero e cards) com o layout do site
   publicado.
 - Componentes sobrescritos do `@docusaurus/theme-classic` somente onde o CSS não alcança a
@@ -138,7 +139,7 @@ navbar, os menus e a página inicial já montados.
 
 | Aspecto | Atual (tema da spec 001) | Novo |
 |---|---|---|
-| Fonte do texto | pilha do sistema do Infima | Inter, com a pilha de fallback do site publicado |
+| Fonte do texto | pilha do sistema do Infima | Artlab, com a pilha de fallback do site publicado |
 | Navbar | 60px, estilo do tema clássico | 64px, com título, itens, divisores e controles do site publicado |
 | Menu lateral | 300px, fundo igual ao do conteúdo | 272px, fundo alternativo, grupos e níveis no estilo do site publicado |
 | Sumário | estilo do tema clássico | título, itens e indicador de item ativo do site publicado |
@@ -181,10 +182,11 @@ em `research.md`; os citados abaixo foram conferidos no CSS publicado.
 **História 1 — Navbar, menu, sumário e tipografia:**
 
 - Dada qualquer página de conteúdo, quando o estilo calculado do `body` é inspecionado, então a
-  fonte é `Inter`, seguida de `ui-sans-serif, system-ui, sans-serif`, e os códigos usam
+  fonte é `Artlab`, seguida de `"Helvetica Neue", Arial, system-ui, sans-serif`, e os códigos usam
   `ui-monospace, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace`.
-- Dada qualquer página, quando a rede é inspecionada, então os arquivos da fonte Inter são
-  baixados do próprio site.
+- Dada qualquer página, quando a rede é inspecionada, então os arquivos da fonte Artlab são
+  baixados do próprio site em `/assets/fonts/`, sem requisição a servidor de fontes externo, e
+  as URLs `/fonts/artlab/Artlab-<Peso>.ttf` do site publicado continuam respondendo.
 - Dada a largura de 1440px, quando a página carrega, então a navbar tem 64px de altura, o menu
   lateral tem 272px de largura e o layout tem largura máxima de 1440px.
 - Dado o modo claro, quando a página carrega, então o fundo do conteúdo é `#ffffff`, o fundo do
