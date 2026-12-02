@@ -176,8 +176,8 @@ das skills e dos documentos de agentes, que mudam só na forma de nomear o legad
 ## Critérios de aceite
 
 As comparações visuais são feitas lado a lado com o site publicado, na mesma URL `.html`, nas
-larguras 375px, 768px, 1280px e 1440px, em modo claro e escuro. Os valores do site publicado ficam
-em `research.md`; os citados abaixo foram conferidos no CSS publicado.
+larguras 375px, 768px, 1280px, 1440px e 1920px, em modo claro e escuro. Os valores do site
+publicado ficam em `research.md`; os citados abaixo foram conferidos no CSS publicado.
 
 **História 1 — Navbar, menu, sumário e tipografia:**
 
@@ -189,12 +189,15 @@ em `research.md`; os citados abaixo foram conferidos no CSS publicado.
   as URLs `/fonts/artlab/Artlab-<Peso>.ttf` do site publicado continuam respondendo.
 - Dada a largura de 1440px, quando a página carrega, então a navbar tem 64px de altura, o menu
   lateral tem 272px de largura e o layout tem largura máxima de 1440px.
+- Dada a largura de 1920px, quando a página carrega, então o layout fica centralizado em 1440px,
+  o fundo do menu lateral se estende até a borda esquerda da janela e logo, menu, artigo e sumário
+  ficam nas posições que têm em 1440px, deslocados de 240px.
 - Dado o modo claro, quando a página carrega, então o fundo do conteúdo é `#ffffff`, o fundo do
-  menu lateral é `#f6f6f7`, o texto principal é `#3c3c43`, o texto secundário é `#67676c` e os
-  divisores são `#e2e2e3`.
-- Dado o modo escuro, quando a página carrega, então o fundo do conteúdo é `#1b1b1f`, o fundo do
-  menu lateral é `#161618`, o texto principal é `#dfdfd6`, o texto secundário é `#98989f` e os
-  divisores são `#2e2e32`.
+  menu lateral é Papel `#f8f8f8`, o texto principal é Azul Noite `#0f1629`, o texto secundário é
+  `#474757` e os divisores são `#d3d6e0`.
+- Dado o modo escuro, quando a página carrega, então o fundo do conteúdo é Azul Noite `#0f1629`,
+  o fundo do menu lateral é `#0b1122`, o texto principal é Papel `#f8f8f8`, o texto secundário é
+  Lavanda `#bbc1d2` e os divisores são `#212b45`.
 - Dados a navbar, o menu lateral (grupos, itens de nível 1 e 2, item ativo, setas de recolher), o
   sumário (título, itens, item ativo), os títulos, links, tabelas e a paginação anterior/próxima,
   quando comparados lado a lado com o site publicado, então tamanhos de fonte, pesos, cores,

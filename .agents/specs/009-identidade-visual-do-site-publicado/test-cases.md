@@ -64,9 +64,13 @@ máxima de 1440px, centralizado.
 
 1. Ajuste a janela para 1920px.
 2. No site local e no site publicado, abra a página Jeito DB1 de Engenharia a partir de `/`.
+3. Repita em 2560px e na página inicial.
 
 **Esperado:** nos dois sites o layout fica centralizado em 1440px, o fundo do menu lateral se
-estende até a borda esquerda da janela e o título da navbar fica alinhado ao menu.
+estende até a borda esquerda da janela e o título da navbar fica alinhado ao menu. Logo, texto do
+menu, artigo, sumário e itens da direita da navbar ficam nas posições que têm em 1440px,
+deslocadas de `(largura − 1440px) / 2`: em 1920px, o logo começa em x=256 e o artigo em x=560; em
+2560px, em x=576 e x=880. Na página inicial, a navbar segue o mesmo bloco centralizado.
 
 ### TC-5 (obrigatório) — Paleta neutra no modo claro
 
@@ -75,15 +79,15 @@ estende até a borda esquerda da janela e o título da navbar fica alinhado ao m
 3. Inspecione as cores calculadas do fundo do conteúdo, do fundo do menu lateral, de um parágrafo,
    de um item não ativo do menu e de um divisor (borda de um h2).
 
-**Esperado:** fundo do conteúdo `#ffffff`, fundo do menu `#f6f6f7`, texto principal `#3c3c43`,
-texto secundário `#67676c`, divisor `#e2e2e3`.
+**Esperado:** fundo do conteúdo `#ffffff`, fundo do menu `#f8f8f8`, texto principal `#0f1629`,
+texto secundário `#474757`, divisor `#d3d6e0`.
 
 ### TC-6 (obrigatório) — Paleta neutra no modo escuro
 
 1. Repita os passos do TC-5 com o modo escuro selecionado no alternador.
 
-**Esperado:** fundo do conteúdo `#1b1b1f`, fundo do menu `#161618`, texto principal `#dfdfd6`,
-texto secundário `#98989f`, divisor `#2e2e32`.
+**Esperado:** fundo do conteúdo `#0f1629`, fundo do menu `#0b1122`, texto principal `#f8f8f8`,
+texto secundário `#bbc1d2`, divisor `#212b45`.
 
 ### TC-7 (obrigatório) — Navbar lado a lado
 
@@ -176,10 +180,11 @@ para dica, e texto em `text-1`.
 4. Repita no modo escuro.
 5. Ajuste a janela para 375px e compare a margem e o raio do bloco.
 
-**Esperado:** fundo `bg-alt` (`#f6f6f7`/`#161618`), fonte `.875em` com altura de linha 1.7, raio
+**Esperado:** fundo `bg-alt` (`#f8f8f8`/`#0b1122`), fonte `.875em` com altura de linha 1.7, raio
 8px; cores conforme "Realce de código" de `research.md` (texto `#24292e`/`#e1e4e8`, string
 `#032f62`/`#9ecbff`, palavra-chave `#d73a49`/`#f97583`, função `#6f42c1`/`#b392f0`); em 375px o
-bloco tem margem `16px -24px` e nenhum raio, igual ao site publicado.
+bloco tem margem `16px -16px` e nenhum raio e ocupa a janela de uma borda à outra, como no site
+publicado.
 
 ### TC-15 (recomendado) — Campo de busca
 
@@ -230,8 +235,8 @@ idioma.
 1. Ajuste a janela para 1280px.
 2. No site local, abra `/` e inspecione o nome do hero e a área atrás dele.
 
-**Esperado:** o nome tem gradiente de 120° de `#bd34fe` (30%) para `#41d1ff` com cor do texto
-transparente; não há fundo decorativo desfocado atrás do nome, como no site publicado.
+**Esperado:** o nome tem gradiente de 120° de `#c71d3f` (20%) para `#e81e3f` (55%) e `#ff5c75`,
+com cor do texto transparente; não há fundo decorativo desfocado atrás do nome, como no site publicado.
 
 ## História 3 — Responsivo
 

@@ -122,7 +122,7 @@ largura máxima em 1440px; o `theme-classic` troca menu e sumário em 997px, por
 | 960–996px | menu lateral fixo; barra local | menu lateral ainda no painel móvel (`useWindowSize`); diferença aceita |
 | 997–1279px | menu lateral fixo; barra local, sem sumário lateral | `.col--3` do sumário oculta, `[class*='docItemCol_']` com `max-width: 100%`, `theme-doc-toc-mobile` visível e `sticky` |
 | ≥ 1280px | três colunas; conteúdo até 688px e sumário de 256px + 32px | coluna de conteúdo até 688px centralizada, sumário com 256px e `padding-left: 32px` |
-| ≥ 1440px | layout centralizado em 1440px, fundo do menu estendido até a borda | `--doc-sidebar-width: calc((100vw - 1440px) / 2 + 272px)` com `padding-left` equivalente no menu e no título da navbar; conteúdo com `padding-right: calc((100vw - 1440px) / 2)` |
+| ≥ 1440px | layout centralizado em 1440px, fundo do menu estendido até a borda | `--doc-sidebar-width: calc((100vw - 1440px) / 2 + 272px)`; `.theme-doc-sidebar-menu` com `padding-left` acrescido de `(100vw - 1440px) / 2`; `.navbar` com `padding-left` e `padding-right` acrescidos do mesmo valor (logo e itens da direita, também na página inicial); `[class*='docMainContainer_']` com `padding-right: calc((100vw - 1440px) / 2)` |
 
 **Evidência:** regras `@media` do CSS publicado (`.VPSidebar`, `.VPContent`, `.VPNavBar`,
 `.VPDoc .aside`, `.VPLocalNav`); `useWindowSize.js` (`desktopThresholdWidth = 996`) e
@@ -139,7 +139,7 @@ mostra fixo; nenhuma largura de aceite cai nessa faixa.
 
 **Decisão:** dois objetos `PrismTheme` declarados em `docusaurus.config.ts`
 (`themeConfig.prism.theme` e `darkTheme`) com as cores da seção "Realce de código";
-`plain.backgroundColor` igual ao fundo dos blocos (`#f6f6f7`/`#161618`). Ficam na configuração
+`plain.backgroundColor` igual ao fundo dos blocos (`#f8f8f8`/`#0b1122`). Ficam na configuração
 porque `src/` é reservado a páginas React e CSS (`AGENTS.md`).
 
 **Evidência:** `node_modules/prism-react-renderer/dist/index.d.ts` exporta `themes` (`github`,
@@ -244,16 +244,16 @@ as chaves de `structure` que são caminhos mudam com o prefixo.
 
 | Token | Claro | Escuro | Uso no Docusaurus |
 |---|---|---|---|
-| bg | `#ffffff` | `#1b1b1f` | `--ifm-background-color`, navbar, `--ifm-navbar-background-color` |
-| bg-alt | `#f6f6f7` | `#161618` | menu lateral, blocos de código, campo de busca |
-| bg-soft | `#f6f6f7` | `#202127` | cabeçalho de tabela, linhas pares, cards |
-| bg-elv | `#ffffff` | `#202127` | menus suspensos, painel do menu móvel |
-| text-1 | `#3c3c43` | `#dfdfd6` | `--ifm-font-color-base`, títulos |
-| text-2 | `#67676c` | `#98989f` | itens do menu e do sumário, citações |
-| text-3 | `#929295` | `#6a6a71` | setas do menu, ícone de link externo |
-| divider | `#e2e2e3` | `#2e2e32` | `--ifm-toc-border-color`, bordas de tabela, h2 |
-| border | `#c2c2c4` | `#3c3f44` | borda do alternador |
-| gutter | `#e2e2e3` | `#000000` | linha inferior da navbar e da barra local |
+| bg | `#ffffff` | `#0f1629` (Azul Noite) | `--ifm-background-color`, navbar, `--ifm-navbar-background-color` |
+| bg-alt | `#f8f8f8` (Papel) | `#0b1122` | menu lateral, blocos de código, campo de busca |
+| bg-soft | `#f6f6f7` | `#172038` | cabeçalho de tabela, linhas pares, cards |
+| bg-elv | `#ffffff` | `#141c33` | menus suspensos, painel do menu móvel |
+| text-1 | `#0f1629` (Azul Noite) | `#f8f8f8` (Papel) | `--ifm-font-color-base`, títulos |
+| text-2 | `#474757` | `#bbc1d2` (Lavanda) | itens do menu e do sumário, citações |
+| text-3 | `#646978` | `#9aa1b5` | setas do menu, ícone de link externo |
+| divider | `#d3d6e0` | `#212b45` | `--ifm-toc-border-color`, bordas de tabela, h2 |
+| border | `#c2c2c4` | `#2e3956` | borda do alternador |
+| gutter | `#e4e4eb` (Névoa) | `#0b1122` | linha inferior da navbar e da barra local |
 | gray-1 / gray-2 / gray-3 | `#dddde3` / `#e4e4e9` / `#ebebef` | `#515c67` / `#414853` / `#32363f` | botão `alt` ativo / hover / repouso |
 | gray-soft | `rgba(142,150,170,.14)` | `rgba(101,117,133,.16)` | código inline, fundo do ícone dos cards, fundo do alternador |
 
@@ -261,7 +261,7 @@ as chaves de `structure` que são caminhos mudam com o prefixo.
 
 | Escala | Claro 1 / 2 / 3 | Escuro 1 / 2 / 3 | Suave (claro / escuro) |
 |---|---|---|---|
-| marca (índigo) | `#3451b2` / `#3a5ccc` / `#5672cd` | `#a8b1ff` / `#5c73e7` / `#3e63dd` | `rgba(100,108,255,.14)` / `.16` |
+| marca (vermelho Itênex) | `#c71d3f` / `#a8172f` / `#e81e3f` | `#ff5c75` / `#c71d3f` / `#e81e3f` | `rgba(232,30,63,.1)` / `rgba(255,92,117,.14)` |
 | amarela | `#915930` / `#946300` / `#9f6a00` | `#f9b44e` / `#da8b17` / `#a46a0a` | `rgba(234,179,8,.14)` / `.16` |
 | vermelha | `#b8272c` / `#d5393e` / `#e0575b` | `#f66f81` / `#f14158` / `#b62a3c` | `rgba(244,63,94,.14)` / `.16` |
 | verde | `#18794e` / `#299764` / `#30a46c` | `#3dd68c` / `#30a46c` / `#298459` | `rgba(16,185,129,.14)` / `.16` |
@@ -356,7 +356,7 @@ recebem marca 1, 2 e 3 na ordem do Infima.
 | Fundo | `bg-alt` |
 | Fonte | `.875em`, `line-height: 1.7` |
 | Padding | `20px 0` no `pre`; `0 24px` por linha |
-| Margem e raio | `16px -24px` sem raio abaixo de 640px; `16px 0` com raio 8px a partir de 640px |
+| Margem e raio | sem raio e de borda a borda da janela abaixo de 640px (`16px -24px` no site publicado; `16px -16px` no Docusaurus, que compensa o recuo horizontal de 16px do conteúdo); `16px 0` com raio 8px a partir de 640px |
 
 ### Realce de código
 
@@ -393,7 +393,7 @@ usam a cor `plain`.
 |---|---|
 | Hero | `padding: 112px 24px 48px` (navbar + 48px); `144px 48px 64px` a partir de 640px; `144px 64px 64px` a partir de 960px; contêiner até 1152px |
 | Nome e texto | 32px/40px, peso 700, `letter-spacing: -.4px`, até 392px; 48px/56px até 576px a partir de 640px; 56px/64px a partir de 960px |
-| Nome | gradiente de 120° `#bd34fe` 30% → `#41d1ff`, cor transparente |
+| Nome | gradiente de 120° `#c71d3f` 20% → `#e81e3f` 55% → `#ff5c75`, cor transparente |
 | Tagline | 18px/28px, peso 500, `text-2`, `padding-top: 8px`, até 392px; 20px/32px, `padding-top: 12px`, até 576px a partir de 640px; 24px/36px a partir de 960px |
 | Botões | `medium`: raio 20px, `padding: 0 20px`, 38px de altura de linha, 14px, peso 600; `brand` fundo marca 3 (hover marca 2, ativo marca 1), texto branco; `alt` fundo `gray-3` (hover `gray-2`, ativo `gray-1`), texto `text-1` |
 | Seção de cards | `padding: 0 24px`; 48px a partir de 640px; 64px a partir de 960px; contêiner até 1152px; grade com margem -8px e 8px por item |

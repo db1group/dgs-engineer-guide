@@ -18,7 +18,7 @@ const copyright = `Copyright © ${new Date().getFullYear()} DB1 Itênex. ${
 }`;
 
 const lightCodeTheme = {
-  plain: {color: '#24292e', backgroundColor: '#f6f6f7'},
+  plain: {color: '#24292e', backgroundColor: '#f8f8f8'},
   styles: [
     {types: ['keyword', 'operator', 'important'], style: {color: '#d73a49'}},
     {
@@ -50,7 +50,7 @@ const lightCodeTheme = {
 } satisfies PrismTheme;
 
 const darkCodeTheme = {
-  plain: {color: '#e1e4e8', backgroundColor: '#161618'},
+  plain: {color: '#e1e4e8', backgroundColor: '#0b1122'},
   styles: [
     {types: ['keyword', 'operator', 'important'], style: {color: '#f97583'}},
     {

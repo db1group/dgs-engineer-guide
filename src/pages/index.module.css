@@ -16,8 +16,9 @@
   letter-spacing: -0.4px;
   background: linear-gradient(
     120deg,
-    var(--db1-color-itenex-red) 30%,
-    var(--db1-color-itenex-red)
+    #c71d3f 20%,
+    var(--db1-color-itenex-red) 55%,
+    #ff5c75
   );
   -webkit-background-clip: text;
   background-clip: text;

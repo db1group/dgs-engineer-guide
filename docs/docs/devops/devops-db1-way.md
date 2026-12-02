@@ -1,4 +1,5 @@
 ---
+title: "Jeito DB1: O Guia DevOps para Entrega de Valor Contínuo"
 sidebar_position: 1
 sidebar_label: Jeito DB1
 ---

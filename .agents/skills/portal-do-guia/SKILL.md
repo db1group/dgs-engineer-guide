@@ -171,10 +171,10 @@ inicial. Os valores de cores, fontes, dimensões, espaçamentos e estados estão
 
 | Grupo | Regra |
 |---|---|
-| Paleta | Azul Noite `#0F1629`, Vermelho Itênex `#E81E3F`, Lavanda `#BBC1D2`, Névoa `#E4E4EB` e Papel `#F8F8F8`, centralizados em `src/css/custom.css`. Claro: fundo Papel, textos Azul Noite e superfícies Névoa. Escuro: fundo Azul Noite, textos Papel e detalhes Lavanda. Marca, links e estados ativos usam derivados do Vermelho Itênex para contraste; cores semânticas de sucesso e aviso são preservadas. |
+| Paleta | Azul Noite `#0F1629`, Vermelho Itênex `#E81E3F`, Lavanda `#BBC1D2`, Névoa `#E4E4EB` e Papel `#F8F8F8`, centralizados em `src/css/custom.css`. Os tons neutros são os do site publicado. Claro: conteúdo branco `#FFFFFF`, menu lateral e blocos de código Papel, textos Azul Noite e linha da navbar Névoa. Escuro: conteúdo Azul Noite, menu lateral e blocos de código `#0B1122`, textos Papel e texto secundário Lavanda. Marca, links e estados ativos usam os tons do kit da marca DB1 Itênex, os mesmos do site publicado: vermelho profundo `#C71D3F` no claro e vermelho sobre Azul Noite `#FF5C75` no escuro, ambos com contraste WCAG AA sobre o fundo; hover e fundo sólido usam `#A8172F` e Vermelho Itênex no claro, `#C71D3F` e Vermelho Itênex no escuro; cores semânticas de sucesso e aviso são preservadas. |
 | Tipografia | Fonte base Artlab (`"Artlab", "Helvetica Neue", Arial, system-ui, sans-serif`), a do site publicado, nos pesos 300, 400 (normal e itálico), 500, 600 e 700. Os arquivos ficam em `static/fonts/artlab/` e são declarados em `@font-face` por `/fonts/artlab/Artlab-<Peso>.ttf`; o build gera cópias com hash em `/assets/fonts/`, que o CSS carrega, e publica também os originais em `/fonts/artlab/`, as URLs do site publicado. Os blocos de código usam a pilha monoespaçada do sistema. |
 | Botões do hero | Botão de marca: borda transparente, texto Papel no claro e Azul Noite no escuro, fundo na cor de fundo sólido; hover na cor de hover; ativo na cor de texto/links. |
-| Nome do hero | Texto com gradiente de 120° de Vermelho Itênex (a 30%) para Lavanda, cor do texto transparente, sem fundo decorativo desfocado. |
+| Nome do hero | Texto com o gradiente de 120° do site publicado: `#C71D3F` a 20%, Vermelho Itênex `#E81E3F` a 55% e `#FF5C75`, cor do texto transparente, sem fundo decorativo desfocado. |
 | Avisos (admonitions) | Dica, alerta e perigo sem borda lateral ou ícone, com fundos suaves de marca, amarelo e vermelho e texto na cor principal. |
 | Texto do hero | Largura máxima de 100%. |
 

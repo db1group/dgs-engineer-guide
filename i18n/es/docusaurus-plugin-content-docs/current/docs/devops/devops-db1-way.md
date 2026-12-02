@@ -1,4 +1,5 @@
 ---
+title: "DB1 Way: La Guía DevOps para la Entrega de Valor Continuo"
 sidebar_position: 1
 sidebar_label: DB1 Way
 ---
